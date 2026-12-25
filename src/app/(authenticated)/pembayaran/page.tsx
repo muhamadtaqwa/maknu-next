@@ -1,11 +1,16 @@
-import { AuthenticatedPage, type SearchParams } from "@/app/(authenticated)/_components/authenticated-page";
+import { AccessDenied } from "@/components/access-denied";
 import { billing } from "@/lib/finance";
-import Payments from "@/screens/Pembayaran/Index";
+import { toClient } from "@/lib/page-data";
+import type { BillingProps } from "@/lib/screen-data";
+import { jakarta } from "@/lib/validation";
+import PaymentsView from "@/features/pembayaran/payments-view";
+import { readQuery, requirePageUser, type SearchParams } from "../_lib/session";
 
-export default function PaymentsPage({ searchParams }: { searchParams: SearchParams }) {
-  return (
-    <AuthenticatedPage searchParams={searchParams} roles={["admin"]} loadData={({ query }) => billing(query)}>
-      <Payments />
-    </AuthenticatedPage>
-  );
+export default async function PaymentsPage({ searchParams }: { searchParams: SearchParams }) {
+  const actor = await requirePageUser();
+  if (actor.role !== "admin") return <AccessDenied />;
+
+  const data = await billing(await readQuery(searchParams));
+  const currentYear = Number(jakarta().date.slice(0, 4));
+  return <PaymentsView {...toClient<BillingProps>(data)} isAdmin currentYear={currentYear} />;
 }

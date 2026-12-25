@@ -1,16 +1,15 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
-import { PageProvider } from "@/lib/navigation";
-import Login from "@/screens/Auth/Login";
+import LoginForm from "@/features/auth/login-form";
+import { jakarta } from "@/lib/validation";
 
 export default async function LoginPage() {
   if (await currentUser(true)) redirect("/");
+  const currentYear = Number(jakarta().date.slice(0, 4));
 
   return (
-    <PageProvider props={{}}>
-      <div className="login-fade-in">
-        <Login />
-      </div>
-    </PageProvider>
+    <div className="login-fade-in">
+      <LoginForm currentYear={currentYear} />
+    </div>
   );
 }

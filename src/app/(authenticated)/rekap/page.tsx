@@ -1,11 +1,14 @@
-import { AuthenticatedPage } from "@/app/(authenticated)/_components/authenticated-page";
+import { AccessDenied } from "@/components/access-denied";
 import { recap } from "@/lib/finance";
-import Recap from "@/screens/Rekap/Index";
+import { toClient } from "@/lib/page-data";
+import type { RecapProps } from "@/lib/screen-data";
+import RecapView from "@/features/rekap/recap-view";
+import { requirePageUser } from "../_lib/session";
 
-export default function RecapPage() {
-  return (
-    <AuthenticatedPage roles={["admin"]} loadData={() => recap()}>
-      <Recap />
-    </AuthenticatedPage>
-  );
+export default async function RecapPage() {
+  const actor = await requirePageUser();
+  if (actor.role !== "admin") return <AccessDenied />;
+
+  const data = await recap();
+  return <RecapView {...toClient<RecapProps>(data)} />;
 }

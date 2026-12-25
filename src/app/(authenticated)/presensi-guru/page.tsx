@@ -1,11 +1,22 @@
-import { AuthenticatedPage, type SearchParams } from "@/app/(authenticated)/_components/authenticated-page";
+import { AccessDenied } from "@/components/access-denied";
 import { attendance } from "@/lib/attendance";
-import TeacherAttendance from "@/screens/Presensi/Guru";
+import { toClient } from "@/lib/page-data";
+import type { TeacherAttendanceProps } from "@/lib/screen-data";
+import { jakarta } from "@/lib/validation";
+import TeacherAttendanceView from "@/features/presensi/teacher-attendance-view";
+import { readQuery, requirePageUser, type SearchParams } from "../_lib/session";
 
-export default function TeacherAttendancePage({ searchParams }: { searchParams: SearchParams }) {
+export default async function TeacherAttendancePage({ searchParams }: { searchParams: SearchParams }) {
+  const actor = await requirePageUser();
+  if (actor.role !== "admin" && actor.role !== "guru") return <AccessDenied />;
+
+  const data = await attendance(actor, await readQuery(searchParams), true);
+  const currentYear = Number(jakarta().date.slice(0, 4));
   return (
-    <AuthenticatedPage searchParams={searchParams} roles={["admin", "guru"]} loadData={({ actor, query }) => attendance(actor, query, true)}>
-      <TeacherAttendance />
-    </AuthenticatedPage>
+    <TeacherAttendanceView
+      {...toClient<TeacherAttendanceProps>(data)}
+      isAdmin={actor.role === "admin"}
+      currentYear={currentYear}
+    />
   );
 }

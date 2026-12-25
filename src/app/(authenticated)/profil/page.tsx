@@ -1,15 +1,11 @@
-import { AuthenticatedPage } from "@/app/(authenticated)/_components/authenticated-page";
-import { loadFullProfile, type Actor } from "@/lib/auth";
-import Profile from "@/screens/Profil/Index";
+import { loadFullProfile } from "@/lib/auth";
+import { toClient } from "@/lib/page-data";
+import type { AuthUser, ProfileProps } from "@/lib/screen-data";
+import ProfileView from "@/features/profil/profile-view";
+import { requirePageUser } from "../_lib/session";
 
-async function loadProfile({ actor }: { actor: Actor }) {
-  return { profile: await loadFullProfile(actor) };
-}
-
-export default function ProfilePage() {
-  return (
-    <AuthenticatedPage loadData={loadProfile}>
-      <Profile />
-    </AuthenticatedPage>
-  );
+export default async function ProfilePage() {
+  const actor = await requirePageUser();
+  const profile = await loadFullProfile(actor);
+  return <ProfileView user={toClient<AuthUser>(actor)} profile={toClient<ProfileProps["profile"]>(profile)} />;
 }

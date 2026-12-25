@@ -1,16 +1,11 @@
-import { AuthenticatedPage } from "@/app/(authenticated)/_components/authenticated-page";
 import { currentAttendance } from "@/lib/attendance";
-import type { Actor } from "@/lib/auth";
-import Qr from "@/screens/QR/Index";
+import { toClient } from "@/lib/page-data";
+import type { AuthUser, QrProps } from "@/lib/screen-data";
+import QrView from "@/features/qr/qr-view";
+import { requirePageUser } from "../_lib/session";
 
-async function loadQr({ actor }: { actor: Actor }) {
-  return { presensiHariIni: await currentAttendance(actor) };
-}
-
-export default function QrPage() {
-  return (
-    <AuthenticatedPage loadData={loadQr}>
-      <Qr />
-    </AuthenticatedPage>
-  );
+export default async function QrPage() {
+  const actor = await requirePageUser();
+  const presensiHariIni = await currentAttendance(actor);
+  return <QrView user={toClient<AuthUser>(actor)} presensiHariIni={toClient<QrProps["presensiHariIni"]>(presensiHariIni)} />;
 }
