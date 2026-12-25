@@ -56,7 +56,7 @@ export async function billing(query: Record<string, string>) {
   const [bills, total, siswas, jenisPembayaran] = await Promise.all([
     db.pembayaran.findMany({
       where, include: includeDetails, orderBy: [{ created_at: "desc" }, { id: "desc" }],
-      skip: (page - 1) * pageSize,
+      skip: (page - 1) * pageSize, take: pageSize,
     }),
     db.pembayaran.count({ where }),
     db.siswa.findMany({ where: { status: "aktif" }, orderBy: { nis: "asc" }, select: compactStudent }),
