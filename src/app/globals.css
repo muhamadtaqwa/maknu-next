@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+    --color-canvas: var(--app-canvas);
+    --color-surface: var(--app-surface);
+    --color-brand: var(--app-brand);
+    --color-action: var(--app-action);
+    --color-action-end: var(--app-action-end);
+    --color-danger: var(--app-danger);
+    --color-success: var(--app-success);
+    --color-warning: var(--app-warning);
+    --color-emphasis: var(--app-emphasis);
+}
+
+:root {
+    color-scheme: light;
+    --app-canvas: #eef8fd;
+    --app-surface: #ffffff;
+    --app-brand: #00786d;
+    --app-action: #009788;
+    --app-action-end: #00b5a5;
+    --app-danger: #b91c1c;
+    --app-success: #047857;
+    --app-warning: #92400e;
+    --app-emphasis: #c2410c;
+    --app-chart-grid: #e2e8f0;
+    --app-chart-text: #475569;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --app-canvas: #101922;
+    --app-surface: #17252f;
+    --app-brand: #69ddcc;
+    --app-action: #087168;
+    --app-action-end: #126c74;
+    --app-danger: #fda4af;
+    --app-success: #6ee7b7;
+    --app-warning: #fcd34d;
+    --app-emphasis: #fdba74;
+    --app-chart-grid: #314654;
+    --app-chart-text: #b7c7d3;
+    --color-slate-50: #111d27;
+    --color-slate-100: #20313e;
+    --color-slate-200: #364b5a;
+    --color-slate-300: #849aa9;
+    --color-slate-400: #9bb0bf;
+    --color-slate-500: #afc1ce;
+    --color-slate-600: #c3d2dc;
+    --color-slate-700: #d9e5ec;
+    --color-slate-800: #f0f6f9;
+    --color-teal-50: #173631;
+    --color-teal-100: #2a4a48;
+    --color-teal-200: #365c58;
+    --color-red-50: #392430;
+    --color-red-100: #482933;
+    --color-red-200: #69404b;
+    --color-emerald-50: #193831;
+    --color-emerald-100: #224940;
+    --color-amber-50: #3a3022;
+    --color-amber-100: #473820;
+    --color-orange-50: #3b2b25;
+    --color-indigo-500: #a5b4fc;
+    --color-purple-500: #d8b4fe;
+    --color-pink-500: #f9a8d4;
+}
+
+.recharts-legend-item-text {
+    color: var(--app-chart-text) !important;
+}
+
+.recharts-default-tooltip {
+    color: var(--color-slate-800);
+    background-color: var(--app-surface) !important;
+    border-color: var(--color-slate-200) !important;
+}
+
+body {
+    font-family: var(--font-poppins), "Poppins", sans-serif;
+    background-color: var(--app-canvas);
+    color: var(--color-slate-800);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes login-fade-in {
+    from {
+        opacity: 0.8;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.login-fade-in {
+    animation: login-fade-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-fade-in {
+        animation: none;
+    }
+}

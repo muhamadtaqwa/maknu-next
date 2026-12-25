@@ -1,0 +1,24 @@
+{
+    "name": "MAK NU 01 Kota Semarang",
+    "short_name": "MAK NU 01",
+    "description": "Sistem Informasi MAK NU 01 Kota Semarang",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#EEF8FD",
+    "theme_color": "#009788",
+    "icons": [
+        {
+            "src": "/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
