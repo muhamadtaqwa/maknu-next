@@ -293,6 +293,10 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                 {m.label}
                             </Link>
                         ))}
+                        <ThemeToggle
+                            showLabel
+                            className="w-full min-h-0 min-w-0 justify-start gap-3 px-3 py-1 rounded-xl text-sm font-normal text-slate-600 hover:bg-[#009788]/5"
+                        />
                         <button
                             onClick={handleLogout}
                             className="w-full flex items-center gap-3 px-3 py-1 rounded-xl text-sm text-danger font-medium hover:bg-red-50"
@@ -411,6 +415,10 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             {!sidebarCollapsed && m.label}
                         </Link>
                     ))}
+                    <ThemeToggle
+                        showLabel={!sidebarCollapsed}
+                        className={`w-full min-h-0 min-w-0 rounded-xl px-3 py-1 text-xs font-normal text-slate-600 hover:bg-[#009788]/5 ${sidebarCollapsed ? "justify-center" : "justify-start gap-3"}`}
+                    />
                     <button
                         onClick={handleLogout}
                         className={`w-full text-danger text-xs font-medium hover:bg-red-50 rounded-xl px-3 py-1 ${sidebarCollapsed ? "justify-center flex" : "text-left flex items-center gap-3"}`}
@@ -419,9 +427,6 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         {!sidebarCollapsed && <span>Logout</span>}
                     </button>
                 </nav>
-                <div className="flex shrink-0 justify-center border-t border-slate-200 p-3">
-                    <ThemeToggle showLabel={!sidebarCollapsed} className={sidebarCollapsed ? undefined : "w-full justify-start"} />
-                </div>
             </aside>
 
             {/* Main Content */}

@@ -24,7 +24,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
 
     return (
         <div className="relative min-h-screen overflow-hidden bg-canvas flex items-center justify-center p-6 pt-20 md:p-0">
-            <ThemeToggle className="absolute right-5 top-5 z-10" showLabel />
+            <ThemeToggle className="absolute right-5 top-5 z-10" />
             <div
                 className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[#009788]/20 blur-3xl"
                 aria-hidden="true"
