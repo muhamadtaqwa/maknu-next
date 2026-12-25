@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppToaster } from "@/components/app-toaster";
+import { TopProgressBar } from "@/components/top-progress-bar";
 import { initializeTheme } from "@/lib/theme";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
       </head>
       <body className="antialiased">
+        <TopProgressBar />
         <AppToaster />
         {children}
       </body>

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import toast from "react-hot-toast";
+import { startTopProgress } from "@/components/top-progress-bar";
 
 export type Errors = Record<string, string>;
 export type Payload = Record<string, unknown>;
@@ -53,6 +54,7 @@ async function sendAction(
     const isJson = response.headers.get("content-type")?.includes("application/json");
     const result = isJson ? await response.json() : {};
     if (response.status === 401 && path !== "/login") {
+      startTopProgress();
       router.replace("/login");
       router.refresh();
       return;
@@ -65,6 +67,7 @@ async function sendAction(
     }
     options.onSuccess?.();
     if (result.redirect) {
+      startTopProgress();
       router.replace(result.redirect);
       router.refresh();
     } else {
@@ -99,6 +102,9 @@ export function useActionClient() {
     (path: string | null, params: Payload = {}, options: ActionOptions = {}) => {
       if (!path) return;
       const target = buildQueryUrl(path, params);
+      if (target !== window.location.pathname + window.location.search) {
+        startTopProgress();
+      }
       const scroll = options.scroll ?? true;
       if (options.replace) router.replace(target, { scroll });
       else router.push(target, { scroll });
