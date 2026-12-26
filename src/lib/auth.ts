@@ -6,6 +6,8 @@ import { HttpError } from "./validation";
 
 const cookieName = "maknu_session";
 const lifetime = 60 * 60 * 12;
+const cleanupIntervalMs = 30 * 60_000;
+const cleanupState = globalThis as typeof globalThis & { maknuLastSessionCleanup?: number };
 const digest = (token: string) => createHash("sha256").update(token).digest("hex");
 
 const publicFields = {
@@ -58,7 +60,6 @@ export async function login(username: string, password: string, secure: boolean)
   const token = randomBytes(32).toString("hex");
   const now = new Date();
   await db.$transaction(async (tx) => {
-    await tx.nextSession.deleteMany({ where: { expires_at: { lte: now } } });
     if (oldToken) await tx.nextSession.deleteMany({ where: { token_hash: digest(oldToken) } });
     await tx.nextSession.create({ data: {
       token_hash: digest(token), user_id: user.id, last_activity: now,
@@ -66,6 +67,12 @@ export async function login(username: string, password: string, secure: boolean)
     } });
     await tx.login.create({ data: { user_id: user.id } });
   });
+  if (now.getTime() - (cleanupState.maknuLastSessionCleanup ?? 0) >= cleanupIntervalMs) {
+    cleanupState.maknuLastSessionCleanup = now.getTime();
+    void db.nextSession.deleteMany({ where: { expires_at: { lte: now } } }).catch(() => {
+      cleanupState.maknuLastSessionCleanup = 0;
+    });
+  }
   jar.set(cookieName, token, { httpOnly: true, sameSite: "lax", secure, path: "/", maxAge: lifetime });
 }
 

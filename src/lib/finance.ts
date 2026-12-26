@@ -53,21 +53,21 @@ export async function billing(query: Record<string, string>) {
   ] });
   const where = { AND: filters };
   const page = pageNumber(query);
-  const [bills, total, siswas, jenisPembayaran] = await Promise.all([
+  const [bills, total, jenisPembayaran] = await Promise.all([
     db.pembayaran.findMany({
       where, include: includeDetails, orderBy: [{ created_at: "desc" }, { id: "desc" }],
       skip: (page - 1) * pageSize, take: pageSize,
     }),
     db.pembayaran.count({ where }),
-    db.siswa.findMany({ where: { status: "aktif" }, orderBy: { nis: "asc" }, select: compactStudent }),
     db.jenisPembayaran.findMany({ orderBy: { id: "asc" } }),
   ]);
-  const students = await db.siswa.findMany({
-    where: { nis: { in: [...new Set(bills.map((row) => row.nis))] } }, select: compactStudent,
-  });
+  const billNises = [...new Set(bills.map((row) => row.nis))];
+  const students = billNises.length ? await db.siswa.findMany({
+    where: { nis: { in: billNises } }, select: compactStudent,
+  }) : [];
   const names = new Map(students.map((row) => [row.nis, row]));
   const rows = bills.map((row) => ({ ...calculate(row), siswa: names.get(row.nis) ?? null }));
-  return { pembayaran: pagination(rows, total, page, "/pembayaran", query), siswas, jenisPembayaran,
+  return { pembayaran: pagination(rows, total, page, "/pembayaran", query), jenisPembayaran,
     filters: { jenis, status, search, nis } };
 }
 
@@ -151,8 +151,13 @@ export async function categoryRecap(category: RecapCategory, query: Record<strin
     SELECT
       COUNT(DISTINCT p.nis) AS total_siswa,
       SUM(p.nominal) AS total_nominal,
-      SUM((SELECT SUM(d.nominal) FROM pembayaran_detail d WHERE d.pembayaran_id = p.id)) AS total_dibayar
+      SUM(COALESCE(d.paid, 0)) AS total_dibayar
     FROM pembayaran p
+    LEFT JOIN (
+      SELECT pembayaran_id, SUM(nominal) AS paid
+      FROM pembayaran_detail
+      GROUP BY pembayaran_id
+    ) d ON d.pembayaran_id = p.id
     WHERE p.jenis = ${category}
   `;
   const total = Number(totals?.total_siswa ?? 0);
@@ -178,10 +183,12 @@ export async function categoryRecap(category: RecapCategory, query: Record<strin
       LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}
     )
     SELECT p.id, page_students.nis, s.nama_lengkap, p.nama_pembayaran, p.nominal, p.status_verifikasi,
-      (SELECT SUM(d.nominal) FROM pembayaran_detail d WHERE d.pembayaran_id = p.id) AS total_dibayar
+      COALESCE(SUM(d.nominal), 0) AS total_dibayar
     FROM page_students
     JOIN pembayaran p ON p.nis = page_students.nis AND p.jenis = ${category}
     LEFT JOIN siswas s ON s.nis = page_students.nis
+    LEFT JOIN pembayaran_detail d ON d.pembayaran_id = p.id
+    GROUP BY p.id, page_students.nis, s.nama_lengkap, p.nama_pembayaran, p.nominal, p.status_verifikasi
     ORDER BY page_students.nis ASC, p.id ASC
   ` : [];
 

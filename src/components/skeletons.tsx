@@ -32,7 +32,7 @@ export function PageSkeleton() {
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="space-y-3 rounded-[30px] border border-teal-100 bg-surface p-4 shadow-sm"
+            className="space-y-2.5 rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
           >
             <div className="flex items-center justify-between gap-2">
               <Skeleton className="h-5 w-20 rounded-full bg-teal-50" />
@@ -63,7 +63,7 @@ export function RecapSkeleton() {
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="flex items-center justify-between rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm"
+            className="flex items-center justify-between rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
           >
             <Skeleton className="h-4 w-28 rounded-md bg-slate-100" />
             <Skeleton className="h-5 w-32 rounded-md bg-teal-50" />
@@ -83,7 +83,7 @@ export function RecapSkeleton() {
         {Array.from({ length: 2 }).map((_, index) => (
           <div
             key={index}
-            className="space-y-3 rounded-[30px] border border-teal-100 bg-surface p-4 shadow-sm"
+            className="space-y-3 rounded-[30px] border border-teal-100 bg-surface px-4 py-3 shadow-sm"
           >
             <Skeleton className="h-4 w-32 rounded-md" />
             <Skeleton className="h-52 w-full rounded-2xl bg-slate-100" />
@@ -116,7 +116,7 @@ export function AttendanceSkeleton() {
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="space-y-2.5 rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm"
+            className="space-y-2 rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
           >
             <div className="flex items-center gap-2.5">
               <Skeleton className="size-8 rounded-full bg-teal-50" />
@@ -145,7 +145,7 @@ export function TimelineSkeleton() {
         {Array.from({ length: 5 }).map((_, index) => (
           <div key={index} className="relative">
             <Skeleton className="absolute -left-[31px] top-6 size-4 rounded-full bg-teal-100" />
-            <div className="space-y-2 rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+            <div className="space-y-1.5 rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
               <Skeleton className="h-3 w-48 rounded-md bg-teal-50" />
               <Skeleton className="h-4 w-3/4 rounded-md" />
             </div>

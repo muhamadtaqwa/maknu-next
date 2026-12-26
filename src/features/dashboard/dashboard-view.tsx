@@ -37,7 +37,7 @@ export default function DashboardView({
         <>
             <div className="space-y-4">
                 {/* Header */}
-                <div className="rounded-2xl bg-gradient-to-r from-action to-action-end p-4 text-white shadow-lg">
+                <div className="rounded-2xl bg-gradient-to-r from-action to-action-end px-4 py-3 text-white shadow-lg">
                     <h1 className="text-lg font-bold">
                         Assalamu&apos;alaikum, {nama}
                     </h1>
@@ -54,7 +54,7 @@ export default function DashboardView({
                 {user.role === "admin" && (
                     <>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Total Siswa
                                 </p>
@@ -62,7 +62,7 @@ export default function DashboardView({
                                     {stats?.totalSiswa || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Total Guru
                                 </p>
@@ -70,7 +70,7 @@ export default function DashboardView({
                                     {stats?.totalGuru || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Siswa Putra
                                 </p>
@@ -78,7 +78,7 @@ export default function DashboardView({
                                     {stats?.siswaPutra || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Siswa Putri
                                 </p>
@@ -86,7 +86,7 @@ export default function DashboardView({
                                     {stats?.siswaPutri || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Belum Bayar
                                 </p>
@@ -94,7 +94,7 @@ export default function DashboardView({
                                     {stats?.totalBelumBayar || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Sudah Bayar
                                 </p>
@@ -102,7 +102,7 @@ export default function DashboardView({
                                     {stats?.totalSudahBayar || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     User Aktif
                                 </p>
@@ -110,7 +110,7 @@ export default function DashboardView({
                                     {stats?.userAktif || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Total User
                                 </p>
@@ -118,7 +118,7 @@ export default function DashboardView({
                                     {stats?.totalUser || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Kunjungan Hari Ini
                                 </p>
@@ -126,7 +126,7 @@ export default function DashboardView({
                                     {stats?.kunjunganHariIni || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Total Kunjungan
                                 </p>
@@ -139,7 +139,7 @@ export default function DashboardView({
                         {/* Grafik Kehadiran - Desktop sejajar */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* Grafik Siswa - Bar Chart */}
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                                 <h2 className="text-sm font-bold text-slate-700 mb-2">
                                     Kehadiran Siswa Minggu Ini
                                 </h2>
@@ -170,7 +170,7 @@ export default function DashboardView({
                             </div>
 
                             {/* Grafik Guru - Area Chart Model Saham */}
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                                 <h2 className="text-sm font-bold text-slate-700 mb-2">
                                     Kehadiran Guru Minggu Ini
                                 </h2>
@@ -256,7 +256,7 @@ export default function DashboardView({
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-2">
                                 Aktivitas Terbaru
                             </h2>
@@ -290,7 +290,7 @@ export default function DashboardView({
                 {user.role === "guru" && (
                     <>
                         <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Username
                                 </p>
@@ -298,7 +298,7 @@ export default function DashboardView({
                                     {user.username}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Status
                                 </p>
@@ -309,7 +309,7 @@ export default function DashboardView({
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Total Siswa
                                 </p>
@@ -317,7 +317,7 @@ export default function DashboardView({
                                     {stats?.totalSiswa || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Total Guru
                                 </p>
@@ -325,7 +325,7 @@ export default function DashboardView({
                                     {stats?.totalGuru || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Siswa Putra
                                 </p>
@@ -333,7 +333,7 @@ export default function DashboardView({
                                     {stats?.siswaPutra || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Siswa Putri
                                 </p>
@@ -343,7 +343,7 @@ export default function DashboardView({
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-2">
                                 Presensi Siswa Minggu Ini
                             </h2>
@@ -373,7 +373,7 @@ export default function DashboardView({
                             </ResponsiveContainer>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-3">
                                 Presensi Bulan Ini
                             </h2>
@@ -388,7 +388,7 @@ export default function DashboardView({
                 {user.role === "siswa" && (
                     <>
                         <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     NIS
                                 </p>
@@ -396,7 +396,7 @@ export default function DashboardView({
                                     {user.siswa?.nis}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface p-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
                                 <p className="text-[11px] text-slate-400">
                                     Status
                                 </p>
@@ -406,14 +406,14 @@ export default function DashboardView({
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-3">
                                 Presensi Bulan Ini
                             </h2>
                             <CalendarPresensi data={presensiSiswa || []} />
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface p-4 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-2">
                                 Presensi Minggu Ini
                             </h2>

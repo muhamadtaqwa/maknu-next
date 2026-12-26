@@ -103,7 +103,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                     {rpps.map((rpp) => (
                         <div
                             key={rpp.id}
-                            className="rounded-[30px] border border-teal-100 bg-surface p-4 shadow-2xl"
+                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <span className="text-xs bg-[#009788]/10 text-brand px-2.5 py-1 rounded-full font-medium">

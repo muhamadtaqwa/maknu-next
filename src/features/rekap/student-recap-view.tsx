@@ -141,7 +141,7 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                     {dataSiswa.data.map((s) => (
                         <div
                             key={s.nis}
-                            className="rounded-2xl p-4 flex items-center gap-3 bg-surface border border-slate-100 shadow-sm hover:shadow-md transition-all"
+                            className="rounded-2xl px-4 py-2.5 flex items-center gap-3 bg-surface border border-slate-100 shadow-sm hover:shadow-md transition-all"
                         >
                             <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-sm font-bold text-slate-500 shrink-0">
                                 {s.nama_lengkap?.charAt(0)}

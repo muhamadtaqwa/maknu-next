@@ -2,7 +2,7 @@
 
 import type { QrProps, AuthUser } from "@/lib/screen-data";
 import { useState, useEffect, useEffectEvent, useRef } from "react";
-import { Html5Qrcode } from "html5-qrcode";
+import type { Html5Qrcode } from "html5-qrcode";
 import { QRCodeSVG } from "qrcode.react";
 import { errorMessage, useActionClient } from "@/lib/action-client";
 import toast from "react-hot-toast";
@@ -119,9 +119,11 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
     const startScan = async () => {
         if (scannerRef.current) return;
         setScanning(true);
-        const scanner = new Html5Qrcode("reader");
-        scannerRef.current = scanner;
         try {
+            const { Html5Qrcode } = await import("html5-qrcode");
+            if (!mountedRef.current || scannerRef.current) return;
+            const scanner = new Html5Qrcode("reader");
+            scannerRef.current = scanner;
             await scanner.start(
                 { facingMode: "environment" },
                 { fps: 10, qrbox: 250 },
@@ -139,7 +141,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
             }
         } catch (err) {
             console.error(err);
-            if (scannerRef.current === scanner) scannerRef.current = null;
+            scannerRef.current = null;
             if (mountedRef.current) setScanning(false);
         }
     };
@@ -292,7 +294,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                         </div>
 
                         {activeTab === "guru" ? (
-                            <div className="rounded-[30px] border border-teal-100 bg-surface p-6 shadow-2xl">
+                            <div className="rounded-[30px] border border-teal-100 bg-surface px-6 py-4 shadow-2xl">
                                 <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                     QR Guru
                                 </h3>
@@ -317,7 +319,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                 </div>
                             </div>
                         ) : (
-                            <div className="rounded-[30px] border border-teal-100 bg-surface p-6 shadow-2xl">
+                            <div className="rounded-[30px] border border-teal-100 bg-surface px-6 py-4 shadow-2xl">
                                 <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                     QR Siswa
                                 </h3>
@@ -345,7 +347,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                     </>
                 ) : (
                     <>
-                        <div className="rounded-[30px] border border-teal-100 bg-surface p-6 shadow-2xl mb-4">
+                        <div className="rounded-[30px] border border-teal-100 bg-surface px-6 py-4 shadow-2xl mb-4">
                             <h3 className="mb-3 text-left font-semibold text-sm text-slate-700">
                                 Status Hari Ini
                             </h3>

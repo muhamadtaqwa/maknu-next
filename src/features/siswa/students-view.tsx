@@ -283,7 +283,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                     {siswas.data.map((siswa) => (
                         <div
                             key={siswa.id}
-                            className="rounded-[30px] border border-teal-100 bg-surface p-4 shadow-2xl hover:shadow-xl transition-shadow"
+                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl hover:shadow-xl transition-shadow"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">

@@ -185,7 +185,6 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                     <span className="text-[11px] font-semibold text-white/90 mt-0.5 tracking-wide">
                         MAK NU 01 Kota Semarang
                     </span>
-                    <ThemeToggle className={mobileHeaderButton + " right-4"} />
                 </div>
             </header>
 
@@ -224,6 +223,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={m.path}
                                 href={m.path}
+                                prefetch={false}
                                 onClick={() => setSidebarOpen(false)}
                                 className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm ${isActive(m.path) ? activeClass : inactiveClass}`}
                             >
@@ -240,6 +240,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={m.path}
                                 href={m.path}
+                                prefetch={false}
                                 onClick={() => setSidebarOpen(false)}
                                 className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm ${isActive(m.path) ? activeClass : inactiveClass}`}
                             >
@@ -256,6 +257,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={m.path}
                                 href={m.path}
+                                prefetch={false}
                                 onClick={() => setSidebarOpen(false)}
                                 className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm ${isActive(m.path) ? activeClass : inactiveClass}`}
                             >
@@ -272,6 +274,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={m.path}
                                 href={m.path}
+                                prefetch={false}
                                 onClick={() => setSidebarOpen(false)}
                                 className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm ${isActive(m.path) ? activeClass : inactiveClass}`}
                             >
@@ -286,6 +289,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={m.path}
                                 href={m.path}
+                                prefetch={false}
                                 onClick={() => setSidebarOpen(false)}
                                 className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm ${isActive(m.path) ? activeClass : inactiveClass}`}
                             >
@@ -295,6 +299,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         ))}
                         <ThemeToggle
                             showLabel
+                            iconClassName="size-4"
                             className="w-full min-h-0 min-w-0 justify-start gap-3 px-3 py-1 rounded-xl text-sm font-normal text-slate-600 hover:bg-[#009788]/5"
                         />
                         <button
@@ -342,6 +347,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         <Link
                             key={m.path}
                             href={m.path}
+                            prefetch={false}
                             className={`flex items-center gap-3 px-3 py-1 rounded-xl text-xs cursor-pointer transition-colors ${sidebarCollapsed ? "justify-center" : ""} ${isActive(m.path) ? activeClass : inactiveClass}`}
                             title={sidebarCollapsed ? m.label : ""}
                         >
@@ -358,6 +364,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         <Link
                             key={m.path}
                             href={m.path}
+                            prefetch={false}
                             className={`flex items-center gap-3 px-3 py-1 rounded-xl text-xs cursor-pointer transition-colors ${sidebarCollapsed ? "justify-center" : ""} ${isActive(m.path) ? activeClass : inactiveClass}`}
                             title={sidebarCollapsed ? m.label : ""}
                         >
@@ -375,6 +382,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         <Link
                             key={m.path}
                             href={m.path}
+                            prefetch={false}
                             className={`flex items-center gap-3 px-3 py-1 rounded-xl text-xs cursor-pointer transition-colors ${sidebarCollapsed ? "justify-center" : ""} ${isActive(m.path) ? activeClass : inactiveClass}`}
                             title={sidebarCollapsed ? m.label : ""}
                         >
@@ -392,6 +400,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         <Link
                             key={m.path}
                             href={m.path}
+                            prefetch={false}
                             className={`flex items-center gap-3 px-3 py-1 rounded-xl text-xs cursor-pointer transition-colors ${sidebarCollapsed ? "justify-center" : ""} ${isActive(m.path) ? activeClass : inactiveClass}`}
                             title={sidebarCollapsed ? m.label : ""}
                         >
@@ -408,6 +417,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         <Link
                             key={m.path}
                             href={m.path}
+                            prefetch={false}
                             className={`flex items-center gap-3 px-3 py-1 rounded-xl text-xs cursor-pointer transition-colors ${sidebarCollapsed ? "justify-center" : ""} ${isActive(m.path) ? activeClass : inactiveClass}`}
                             title={sidebarCollapsed ? m.label : ""}
                         >
@@ -417,6 +427,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                     ))}
                     <ThemeToggle
                         showLabel={!sidebarCollapsed}
+                        iconClassName="size-4"
                         className={`w-full min-h-0 min-w-0 rounded-xl px-3 py-1 text-xs font-normal text-slate-600 hover:bg-[#009788]/5 ${sidebarCollapsed ? "justify-center" : "justify-start gap-3"}`}
                     />
                     <button
@@ -444,6 +455,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={b.path}
                                 href={b.path}
+                                prefetch={false}
                                 className="flex flex-col items-center -mt-7 relative z-10"
                             >
                                 <div
@@ -461,6 +473,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             <Link
                                 key={b.path}
                                 href={b.path}
+                                prefetch={false}
                                 className={`flex flex-col items-center py-1.5 px-1 min-w-[52px] transition-all ${isActive(b.path) ? "text-brand scale-110" : "text-slate-400 hover:text-brand"}`}
                             >
                                 <div

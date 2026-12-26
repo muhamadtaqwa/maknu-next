@@ -8,13 +8,15 @@ import toast from "react-hot-toast";
 
 export default function PaymentsView({
     pembayaran,
-    siswas,
     jenisPembayaran,
     filters,
     isAdmin,
     currentYear,
 }: BillingProps & { isAdmin: boolean; currentYear: number }) {
     const { post, put, remove, navigate } = useActionClient();
+    const [siswas, setSiswas] = useState<{ nis: string; nama_lengkap: string; kelas: string | null }[]>([]);
+    const [loadingSiswas, setLoadingSiswas] = useState(false);
+    const siswasLoadedRef = useRef(false);
 
     const [showModal, setShowModal] = useState(false);
     const [showGenerate, setShowGenerate] = useState(false);
@@ -71,6 +73,33 @@ export default function PaymentsView({
     useEffect(() => {
         if (showModal) firstFieldRef.current?.focus();
     }, [showModal]);
+
+    useEffect(() => {
+        if (!showModal || editData || siswasLoadedRef.current) return;
+        const controller = new AbortController();
+        const frame = requestAnimationFrame(() => setLoadingSiswas(true));
+        fetch("/api/siswa/aktif", {
+            headers: { Accept: "application/json" },
+            signal: controller.signal,
+        })
+            .then(async (res) => {
+                const body = await res.json();
+                if (!res.ok) throw new Error(body?.message || "Gagal memuat daftar siswa.");
+                siswasLoadedRef.current = true;
+                setSiswas(Array.isArray(body.siswas) ? body.siswas : []);
+            })
+            .catch((err) => {
+                if (err instanceof DOMException && err.name === "AbortError") return;
+                toast.error(err instanceof Error ? err.message : "Gagal memuat daftar siswa.");
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setLoadingSiswas(false);
+            });
+        return () => {
+            cancelAnimationFrame(frame);
+            controller.abort();
+        };
+    }, [showModal, editData]);
 
     const openCreate = () => {
         reset();
@@ -589,7 +618,7 @@ export default function PaymentsView({
                         return (
                             <div
                                 key={p.id}
-                                className="rounded-[30px] border border-teal-100 bg-surface p-4 shadow-2xl"
+                                className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl"
                             >
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center gap-2">
@@ -776,10 +805,13 @@ export default function PaymentsView({
                                         onChange={(e) =>
                                             setData("nis", e.target.value)
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                        disabled={loadingSiswas}
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface disabled:opacity-60"
                                         required
                                     >
-                                        <option value="">Pilih Siswa</option>
+                                        <option value="">
+                                            {loadingSiswas ? "Memuat siswa..." : "Pilih Siswa"}
+                                        </option>
                                         {siswas.map((s) => (
                                             <option key={s.nis} value={s.nis}>
                                                 {s.nama_lengkap} ({s.nis})

@@ -146,7 +146,7 @@ export default function StudentAttendanceView({
                                 {hadir.map((p) => (
                                     <div
                                         key={p.id}
-                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
                                     >
                                         <div className="flex items-center justify-between mb-2 gap-2">
                                             <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -216,7 +216,7 @@ export default function StudentAttendanceView({
                                 {tidakHadir.map((p) => (
                                     <div
                                         key={p.nis}
-                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
                                     >
                                         <div className="flex items-center gap-2 min-w-0">
                                             <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0">
@@ -253,7 +253,7 @@ export default function StudentAttendanceView({
                         {rekap.map((r) => (
                             <div
                                 key={r.nis}
-                                className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+                                className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -350,7 +350,7 @@ export default function StudentAttendanceView({
                             {rekap.map((r) => (
                                 <div
                                     key={r.nis}
-                                    className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+                                    className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
                                 >
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-2 min-w-0 flex-1">

@@ -36,7 +36,7 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                 </h2>
 
                 <div className="space-y-2 mb-4">
-                    <div className="rounded-2xl bg-surface p-4 shadow-sm flex justify-between items-center">
+                    <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">
                             Total Semua
                         </span>
@@ -44,13 +44,13 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                             Rp {totalSemua.toLocaleString()}
                         </span>
                     </div>
-                    <div className="rounded-2xl bg-surface p-4 shadow-sm flex justify-between items-center">
+                    <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">Lunas</span>
                         <span className="text-base font-extrabold text-success font-mono tracking-tight">
                             Rp {totalLunas.toLocaleString()}
                         </span>
                     </div>
-                    <div className="rounded-2xl bg-surface p-4 shadow-sm flex justify-between items-center">
+                    <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">
                             Belum Lunas
                         </span>
@@ -89,7 +89,7 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                     {rekap.map((s) => (
                         <div
                             key={s.nis}
-                            className="rounded-[30px] border border-teal-100 bg-surface p-4 shadow-sm hover:shadow-md transition-all"
+                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-all"
                         >
                             {/* Header card - perbaikan nama panjang */}
                             <div className="flex items-start justify-between mb-3 gap-2">

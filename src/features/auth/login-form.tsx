@@ -72,7 +72,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                             </p>
                         </div>
 
-                        <div className="rounded-[30px] border border-teal-100 bg-surface p-8 shadow-2xl">
+                        <div className="rounded-[30px] border border-teal-100 bg-surface px-8 py-6 shadow-2xl">
                             <h2 className="mb-6 text-center text-2xl font-bold text-slate-700">
                                 Selamat Datang
                             </h2>

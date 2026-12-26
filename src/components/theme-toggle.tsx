@@ -17,7 +17,15 @@ function subscribe(onChange: () => void) {
 
 const serverTheme = () => "light";
 
-export function ThemeToggle({ className, showLabel = false }: { className?: string; showLabel?: boolean }) {
+export function ThemeToggle({
+    className,
+    iconClassName,
+    showLabel = false,
+}: {
+    className?: string;
+    iconClassName?: string;
+    showLabel?: boolean;
+}) {
     const theme = useSyncExternalStore(subscribe, getTheme, serverTheme);
     const dark = theme === "dark";
     const label = dark ? "Aktifkan tema terang" : "Aktifkan tema gelap";
@@ -43,7 +51,7 @@ export function ThemeToggle({ className, showLabel = false }: { className?: stri
                 className,
             )}
         >
-            <Icon className="size-5 shrink-0" aria-hidden="true" />
+            <Icon className={cn("size-5 shrink-0", iconClassName)} aria-hidden="true" />
             {showLabel && <span>{dark ? "Tema terang" : "Tema gelap"}</span>}
         </button>
     );
