@@ -32,7 +32,7 @@ export function PageSkeleton() {
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="space-y-2.5 rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+            className="space-y-2.5 rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
           >
             <div className="flex items-center justify-between gap-2">
               <Skeleton className="h-5 w-20 rounded-full bg-teal-50" />
@@ -83,7 +83,7 @@ export function RecapSkeleton() {
         {Array.from({ length: 2 }).map((_, index) => (
           <div
             key={index}
-            className="space-y-3 rounded-[30px] border border-teal-100 bg-surface px-4 py-3 shadow-sm"
+            className="space-y-3 rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm"
           >
             <Skeleton className="h-4 w-32 rounded-md" />
             <Skeleton className="h-52 w-full rounded-2xl bg-slate-100" />

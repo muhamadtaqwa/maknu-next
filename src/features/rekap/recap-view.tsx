@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import type { RecapProps } from "@/lib/screen-data";
+import { formatRupiah } from "@/lib/format";
+import { RecapTabs } from "./recap-tabs";
 import {
     BarChart,
     Bar,
@@ -15,35 +16,12 @@ import {
 } from "recharts";
 
 export default function RecapView({ rekap, totalSemua, totalLunas, totalBelum }: RecapProps) {
-
-    const menu = [
-        {
-            label: "Siswa",
-            path: "/rekap/siswa",
-            bg: "bg-[#009788]/10",
-            text: "text-brand",
-        },
-        {
-            label: "SPP",
-            path: "/rekap/spp",
-            bg: "bg-teal-50",
-            text: "text-brand",
-        },
-        {
-            label: "Buku",
-            path: "/rekap/buku",
-            bg: "bg-orange-50",
-            text: "text-emphasis",
-        },
-    ];
-
     const COLORS = ["#009788", "#00b5a5", "#f97316"];
     const pieData = [
         { name: "Lunas", value: totalLunas },
         { name: "Belum", value: totalBelum },
     ];
     const PIE_COLORS = ["#10b981", "#ef4444"];
-    const formatRupiah = (value: number) => `Rp ${value.toLocaleString()}`;
 
     return (
         <>
@@ -82,25 +60,11 @@ export default function RecapView({ rekap, totalSemua, totalLunas, totalBelum }:
                 <p className="text-sm font-bold text-slate-400 uppercase mb-3">
                     Pilih jenis rekap
                 </p>
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                    {menu.map((m) => (
-                        <Link
-                            key={m.path}
-                            href={m.path}
-                            className={`${m.bg} rounded-2xl p-3 text-center active:scale-[0.98] transition-all hover:shadow-md`}
-                        >
-                            <span
-                                className={`font-semibold text-[11px] ${m.text}`}
-                            >
-                                {m.label}
-                            </span>
-                        </Link>
-                    ))}
-                </div>
+                <RecapTabs />
 
                 {/* Grafik */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="rounded-[30px] border border-teal-100 bg-surface px-4 py-3 shadow-2xl">
+                    <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                         <h3 className="text-sm font-bold text-slate-700 mb-2">
                             Total per Jenis
                         </h3>
@@ -148,7 +112,7 @@ export default function RecapView({ rekap, totalSemua, totalLunas, totalBelum }:
                         </div>
                     </div>
 
-                    <div className="rounded-[30px] border border-teal-100 bg-surface px-4 py-3 shadow-2xl">
+                    <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                         <h3 className="text-sm font-bold text-slate-700 mb-2">
                             Lunas vs Belum
                         </h3>

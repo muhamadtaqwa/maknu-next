@@ -4,13 +4,16 @@ import Image from "next/image";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { useActionForm } from "@/lib/action-client";
+import { useEscapeKey } from "@/lib/use-escape-key";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, X } from "lucide-react";
 
 export default function LoginForm({ currentYear }: { currentYear: number }) {
     const [showPassword, setShowPassword] = useState(false);
     const [showLupa, setShowLupa] = useState(false);
+
+    useEscapeKey(showLupa, () => setShowLupa(false));
 
     const { data, setData, post, errors, processing } = useActionForm({
         username: "",
@@ -26,11 +29,11 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
         <div className="relative min-h-screen overflow-hidden bg-canvas flex items-center justify-center p-6 pt-20 md:p-0">
             <ThemeToggle className="absolute right-5 top-5 z-10" />
             <div
-                className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[#009788]/20 blur-3xl"
+                className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-action/20 blur-3xl"
                 aria-hidden="true"
             ></div>
             <div
-                className="absolute -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#009788]/20 blur-3xl"
+                className="absolute -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-action/20 blur-3xl"
                 aria-hidden="true"
             ></div>
 
@@ -72,7 +75,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                             </p>
                         </div>
 
-                        <div className="rounded-[30px] border border-teal-100 bg-surface px-8 py-6 shadow-2xl">
+                        <div className="rounded-3xl border border-teal-100 bg-surface px-8 py-6 shadow-xl">
                             <h2 className="mb-6 text-center text-2xl font-bold text-slate-700">
                                 Selamat Datang
                             </h2>
@@ -110,7 +113,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                         }
                                         disabled={processing}
                                         placeholder="Masukkan Username"
-                                        className="w-full rounded-2xl border border-slate-200 bg-surface px-5 py-3 outline-none transition focus:border-[#009788] focus:ring-4 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
+                                        className="w-full rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
                                     />
                                     {errors.username && (
                                         <p className="mt-1.5 text-sm text-danger">
@@ -145,7 +148,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                             }
                                             disabled={processing}
                                             placeholder="Masukkan Password"
-                                            className="w-full rounded-2xl border border-slate-200 bg-surface px-5 py-3 pr-14 outline-none transition focus:border-[#009788] focus:ring-4 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
+                                            className="w-full rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 pr-12 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
                                         />
                                         <button
                                             type="button"
@@ -158,7 +161,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                                     ? "Sembunyikan password"
                                                     : "Tampilkan password"
                                             }
-                                            className="absolute right-5 top-1/2 -translate-y-1/2 text-brand hover:text-brand"
+                                            className="absolute right-5 top-1/2 -translate-y-1/2 text-brand transition hover:opacity-75"
                                         >
                                             {showPassword ? (
                                                 <EyeOff size={20} />
@@ -189,7 +192,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                     disabled={processing}
                                     className="w-full rounded-2xl bg-gradient-to-r from-action to-action-end py-3 font-semibold text-white shadow-lg transition duration-300 hover:scale-[1.02] hover:shadow-xl disabled:pointer-events-none disabled:opacity-50"
                                 >
-                                    {processing ? "Sedang Login..." : "Login"}
+                                    {processing ? "Sedang masuk..." : "Masuk"}
                                 </Button>
                             </form>
                         </div>
@@ -209,8 +212,16 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                         onClick={() => setShowLupa(false)}
                         aria-hidden="true"
                     ></div>
-                    <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-sm p-8 border border-teal-100 text-center">
-                        <h3 className="font-semibold text-lg">
+                    <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-sm p-6 border border-teal-100 text-center">
+                        <button
+                            type="button"
+                            onClick={() => setShowLupa(false)}
+                            aria-label="Tutup modal lupa password"
+                            className="absolute right-4 top-4 rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                        >
+                            <X className="size-4" aria-hidden="true" />
+                        </button>
+                        <h3 className="font-semibold text-lg text-slate-800">
                             Lupa Password?
                         </h3>
                         <p className="text-sm text-slate-500 mt-2">

@@ -1,32 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import type { ReactNode } from "react";
 import type { CategoryRecapProps, SppRecap } from "@/lib/screen-data";
-import { RecapPagination } from "./recap-pagination";
+import { InfoRow } from "@/components/info-row";
+import { Pagination } from "@/components/pagination";
+import { formatRupiah } from "@/lib/format";
+import { RecapTabs } from "./recap-tabs";
 
 export default function SppRecapView({ rekap, pageInfo, totalSemua, totalLunas, totalBelum }: CategoryRecapProps<SppRecap>) {
-
-    const menu = [
-        {
-            label: "Siswa",
-            path: "/rekap/siswa",
-            bg: "bg-[#009788]/10",
-            text: "text-brand",
-        },
-        {
-            label: "SPP",
-            path: "/rekap/spp",
-            bg: "bg-teal-50",
-            text: "text-brand",
-        },
-        {
-            label: "Buku",
-            path: "/rekap/buku",
-            bg: "bg-orange-50",
-            text: "text-emphasis",
-        },
-    ];
 
     return (
         <>
@@ -41,13 +21,13 @@ export default function SppRecapView({ rekap, pageInfo, totalSemua, totalLunas, 
                             Total Semua
                         </span>
                         <span className="text-base font-extrabold text-brand font-mono tracking-tight">
-                            Rp {totalSemua.toLocaleString()}
+                            {formatRupiah(totalSemua)}
                         </span>
                     </div>
                     <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">Lunas</span>
                         <span className="text-base font-extrabold text-success font-mono tracking-tight">
-                            Rp {totalLunas.toLocaleString()}
+                            {formatRupiah(totalLunas)}
                         </span>
                     </div>
                     <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
@@ -55,7 +35,7 @@ export default function SppRecapView({ rekap, pageInfo, totalSemua, totalLunas, 
                             Belum Lunas
                         </span>
                         <span className="text-base font-extrabold text-danger font-mono tracking-tight">
-                            Rp {totalBelum.toLocaleString()}
+                            {formatRupiah(totalBelum)}
                         </span>
                     </div>
                 </div>
@@ -63,21 +43,7 @@ export default function SppRecapView({ rekap, pageInfo, totalSemua, totalLunas, 
                 <p className="text-sm font-bold text-slate-400 uppercase mb-3">
                     Pilih jenis rekap
                 </p>
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                    {menu.map((m) => (
-                        <Link
-                            key={m.path}
-                            href={m.path}
-                            className={`${m.bg} rounded-2xl p-3 text-center active:scale-[0.98] transition-all hover:shadow-md`}
-                        >
-                            <span
-                                className={`font-semibold text-[11px] ${m.text}`}
-                            >
-                                {m.label}
-                            </span>
-                        </Link>
-                    ))}
-                </div>
+                <RecapTabs />
 
                 {/* 2 Kolom di desktop */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -89,7 +55,7 @@ export default function SppRecapView({ rekap, pageInfo, totalSemua, totalLunas, 
                     {rekap.map((s) => (
                         <div
                             key={s.nis}
-                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-all"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-all"
                         >
                             {/* Header card - perbaikan nama panjang */}
                             <div className="flex items-start justify-between mb-3 gap-2">
@@ -140,35 +106,26 @@ export default function SppRecapView({ rekap, pageInfo, totalSemua, totalLunas, 
                                 </div>
                             )}
 
-                            <div className="text-[11px] text-slate-500 space-y-0.5 border-t pt-2 mt-2">
-                                <Row
+                            <div className="text-[11px] text-slate-500 space-y-0.5 border-t border-slate-100 pt-2 mt-2">
+                                <InfoRow
                                     label="Total"
-                                    value={`Rp ${s.total_nominal.toLocaleString()}`}
+                                    value={formatRupiah(s.total_nominal)}
                                 />
-                                <Row
+                                <InfoRow
                                     label="Lunas"
-                                    value={`Rp ${s.nominal_lunas.toLocaleString()}`}
+                                    value={formatRupiah(s.nominal_lunas)}
                                 />
-                                <Row
+                                <InfoRow
                                     label="Belum"
-                                    value={`Rp ${s.nominal_belum.toLocaleString()}`}
+                                    value={formatRupiah(s.nominal_belum)}
                                 />
                             </div>
                         </div>
                     ))}
                 </div>
-                <RecapPagination pageInfo={pageInfo} />
+                <Pagination pageInfo={pageInfo} label="Paginasi rekap SPP" />
             </div>
         </>
     );
 }
-
-const Row = ({ label, value }: { label: string; value: ReactNode }) => (
-    <div className="flex justify-between">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-medium text-slate-600 text-right ml-4">
-            {value || "-"}
-        </span>
-    </div>
-);
 

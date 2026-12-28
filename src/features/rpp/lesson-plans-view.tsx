@@ -3,7 +3,10 @@
 import type { FormEvent } from "react";
 import type { LessonPlan, Teacher } from "@/lib/screen-data";
 import { useState } from "react";
+import { X } from "lucide-react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { errorMessage, useActionClient, useActionForm } from "@/lib/action-client";
+import { useEscapeKey } from "@/lib/use-escape-key";
 import toast from "react-hot-toast";
 import { FileText, Upload } from "lucide-react";
 
@@ -19,6 +22,8 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
     const { remove } = useActionClient();
     const [showModal, setShowModal] = useState(false);
     const [editData, setEditData] = useState<LessonPlan | null>(null);
+    const [deleteTarget, setDeleteTarget] = useState<{ id: string; nama: string } | null>(null);
+    const [deleting, setDeleting] = useState(false);
 
     const { data, setData, post, put, reset, processing, errors } = useActionForm({
         mata_pelajaran: "",
@@ -47,34 +52,40 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
         reset();
     };
 
+    useEscapeKey(showModal, closeModal);
+
     const submit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (editData) {
             put(`/rpp/${editData.id}`, {
                 onSuccess: () => {
                     closeModal();
-                    toast.success("RPP berhasil diupdate!");
+                    toast.success("RPP berhasil diperbarui.");
                 },
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal mengupdate RPP.")),
+                onError: (errs) => toast.error(errorMessage(errs, "Gagal memperbarui RPP.")),
             });
         } else {
             post("/rpp", {
                 onSuccess: () => {
                     closeModal();
-                    toast.success("RPP berhasil diupload!");
+                    toast.success("RPP berhasil diunggah.");
                 },
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal mengupload RPP.")),
+                onError: (errs) => toast.error(errorMessage(errs, "Gagal mengunggah RPP.")),
             });
         }
     };
 
-    const handleDelete = (id: string, nama: string) => {
-        if (confirm(`Hapus RPP "${nama}"?`)) {
-            remove(`/rpp/${id}`, {
-                onSuccess: () => toast.success("RPP berhasil dihapus!"),
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus RPP.")),
-            });
-        }
+    const handleDelete = () => {
+        if (!deleteTarget) return;
+        setDeleting(true);
+        remove(`/rpp/${deleteTarget.id}`, {
+            onSuccess: () => toast.success("RPP berhasil dihapus."),
+            onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus RPP.")),
+            onFinish: () => {
+                setDeleting(false);
+                setDeleteTarget(null);
+            },
+        });
     };
 
     const bisaEdit = (rpp: LessonPlan) => isAdmin || (isGuru && rpp.guru_id === myGuruId);
@@ -84,13 +95,14 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
             <div>
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg font-bold text-slate-800">
-                        Upload RPP
+                        Unggah RPP
                     </h2>
                     <button
+                        type="button"
                         onClick={openCreate}
                         className="bg-gradient-to-r from-action to-action-end text-white px-4 py-2 rounded-2xl text-sm font-semibold shadow-lg hover:scale-[1.02] hover:shadow-xl transition"
                     >
-                        + Upload RPP
+                        + Unggah RPP
                     </button>
                 </div>
 
@@ -103,26 +115,26 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                     {rpps.map((rpp) => (
                         <div
                             key={rpp.id}
-                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
                         >
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs bg-[#009788]/10 text-brand px-2.5 py-1 rounded-full font-medium">
+                                <span className="text-xs bg-action/10 text-brand px-2.5 py-1 rounded-full font-medium">
                                     {rpp.mata_pelajaran}
                                 </span>
                                 {bisaEdit(rpp) && (
                                     <div className="flex gap-1">
                                         <button
                                             onClick={() => openEdit(rpp)}
-                                            className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-[#009788]/10 hover:text-brand transition"
+                                            className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-action/10 hover:text-brand transition"
                                         >
                                             Edit
                                         </button>
                                         <button
                                             onClick={() =>
-                                                handleDelete(
-                                                    rpp.id,
-                                                    rpp.mata_pelajaran,
-                                                )
+                                                setDeleteTarget({
+                                                    id: rpp.id,
+                                                    nama: rpp.mata_pelajaran,
+                                                })
                                             }
                                             className="bg-red-50 text-danger px-2.5 py-1 rounded-lg text-xs hover:bg-red-100 transition"
                                         >
@@ -156,7 +168,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                     rel="noopener noreferrer"
                                     className="block w-full text-center bg-gradient-to-r from-action to-action-end text-white px-3 py-2 rounded-full text-xs font-semibold hover:scale-105 transition"
                                 >
-                                    Download PDF
+                                    Unduh PDF
                                 </a>
                             </div>
                         </div>
@@ -169,10 +181,20 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                             className="absolute inset-0 bg-black/50"
                             onClick={closeModal}
                         ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-md p-6 border border-teal-100">
-                            <h3 className="font-semibold text-lg mb-4">
-                                {editData ? "Edit" : "Upload"} RPP
-                            </h3>
+                        <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-md p-6 border border-teal-100">
+                            <div className="mb-4 flex items-center justify-between">
+                                <h3 className="text-lg font-semibold text-slate-800">
+                                    {editData ? "Edit" : "Unggah"} RPP
+                                </h3>
+                                <button
+                                    type="button"
+                                    onClick={closeModal}
+                                    aria-label="Tutup modal RPP"
+                                    className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                                >
+                                    <X className="size-4" aria-hidden="true" />
+                                </button>
+                            </div>
                             <form onSubmit={submit} className="space-y-3">
                                 <input
                                     type="text"
@@ -184,7 +206,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
 
@@ -194,7 +216,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                         onChange={(e) =>
                                             setData("guru_id", e.target.value)
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     >
                                         <option value="">Pilih Guru *</option>
@@ -257,13 +279,22 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                         disabled={processing}
                                         className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-sm font-semibold shadow-lg transition disabled:opacity-50"
                                     >
-                                        {editData ? "Update" : "Upload"}
+                                        {editData ? "Perbarui" : "Unggah"}
                                     </button>
                                 </div>
                             </form>
                         </div>
                     </div>
                 )}
+                <ConfirmDialog
+                    open={!!deleteTarget}
+                    title="Hapus RPP?"
+                    description={deleteTarget ? `RPP "${deleteTarget.nama}" akan dihapus permanen.` : undefined}
+                    confirmLabel="Hapus"
+                    loading={deleting}
+                    onConfirm={handleDelete}
+                    onClose={() => setDeleteTarget(null)}
+                />
             </div>
         </>
     );

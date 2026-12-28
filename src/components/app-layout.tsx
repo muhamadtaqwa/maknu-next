@@ -81,7 +81,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
         },
         { label: "Guru", path: "/guru", icon: Users, roles: ["admin"] },
         {
-            label: "Upload RPP",
+            label: "Unggah RPP",
             path: "/rpp",
             icon: FileText,
             roles: ["admin", "guru"],
@@ -158,8 +158,8 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
         post("/logout");
     };
     const isActive = (path: string) => currentPath === path;
-    const activeClass = "bg-[#009788]/10 text-brand font-semibold";
-    const inactiveClass = "text-slate-600 hover:bg-[#009788]/5";
+    const activeClass = "bg-action/10 text-brand font-semibold";
+    const inactiveClass = "text-slate-600 hover:bg-action/5";
 
     return (
         <div className="min-h-screen bg-canvas">
@@ -300,14 +300,14 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                         <ThemeToggle
                             showLabel
                             iconClassName="size-4"
-                            className="w-full min-h-0 min-w-0 justify-start gap-3 px-3 py-1 rounded-xl text-sm font-normal text-slate-600 hover:bg-[#009788]/5"
+                            className="w-full min-h-0 min-w-0 justify-start gap-3 px-3 py-1 rounded-xl text-sm font-normal text-slate-600 hover:bg-action/5"
                         />
                         <button
                             onClick={handleLogout}
                             className="w-full flex items-center gap-3 px-3 py-1 rounded-xl text-sm text-danger font-medium hover:bg-red-50"
                         >
                             <LogOut className="w-4 h-4 shrink-0" />
-                            Logout
+                            Keluar
                         </button>
                     </nav>
                 </div>
@@ -428,14 +428,14 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                     <ThemeToggle
                         showLabel={!sidebarCollapsed}
                         iconClassName="size-4"
-                        className={`w-full min-h-0 min-w-0 rounded-xl px-3 py-1 text-xs font-normal text-slate-600 hover:bg-[#009788]/5 ${sidebarCollapsed ? "justify-center" : "justify-start gap-3"}`}
+                        className={`w-full min-h-0 min-w-0 rounded-xl px-3 py-1 text-xs font-normal text-slate-600 hover:bg-action/5 ${sidebarCollapsed ? "justify-center" : "justify-start gap-3"}`}
                     />
                     <button
                         onClick={handleLogout}
                         className={`w-full text-danger text-xs font-medium hover:bg-red-50 rounded-xl px-3 py-1 ${sidebarCollapsed ? "justify-center flex" : "text-left flex items-center gap-3"}`}
                     >
                         <LogOut className="w-4 h-4 shrink-0" />
-                        {!sidebarCollapsed && <span>Logout</span>}
+                        {!sidebarCollapsed && <span>Keluar</span>}
                     </button>
                 </nav>
             </aside>
@@ -477,7 +477,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                 className={`flex flex-col items-center py-1.5 px-1 min-w-[52px] transition-all ${isActive(b.path) ? "text-brand scale-110" : "text-slate-400 hover:text-brand"}`}
                             >
                                 <div
-                                    className={`p-1.5 rounded-full transition-all ${isActive(b.path) ? "bg-[#009788]/10" : ""}`}
+                                    className={`p-1.5 rounded-full transition-all ${isActive(b.path) ? "bg-action/10" : ""}`}
                                 >
                                     <b.icon className="w-5 h-5" />
                                 </div>

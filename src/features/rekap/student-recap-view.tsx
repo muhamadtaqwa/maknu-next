@@ -1,11 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import type { ReactNode } from "react";
 import type { StudentListProps, StudentRecap } from "@/lib/screen-data";
 import { useState, useEffect, useRef } from "react";
+import { X } from "lucide-react";
+import { InfoRow } from "@/components/info-row";
+import { Pagination } from "@/components/pagination";
+import { formatRupiah } from "@/lib/format";
 import { useActionClient } from "@/lib/action-client";
+import { useEscapeKey } from "@/lib/use-escape-key";
 import toast from "react-hot-toast";
+import { RecapTabs } from "./recap-tabs";
 
 export default function StudentRecapView({ siswas, filters }: StudentListProps) {
     const { navigate } = useActionClient();
@@ -26,27 +30,6 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
         };
     }, []);
 
-    const menu = [
-        {
-            label: "Siswa",
-            path: "/rekap/siswa",
-            bg: "bg-[#009788]/10",
-            text: "text-brand",
-        },
-        {
-            label: "SPP",
-            path: "/rekap/spp",
-            bg: "bg-teal-50",
-            text: "text-brand",
-        },
-        {
-            label: "Buku",
-            path: "/rekap/buku",
-            bg: "bg-orange-50",
-            text: "text-emphasis",
-        },
-    ];
-
     const handleSearch = (value: string) => {
         setSearch(value);
         if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
@@ -64,6 +47,8 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
         detailRequestRef.current = null;
         setShowPopup(false);
     };
+
+    useEscapeKey(showPopup, closePopup);
 
     const handleLihat = async (nis: string) => {
         detailRequestRef.current?.abort();
@@ -107,28 +92,14 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                     Rekap Per Siswa
                 </h2>
 
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                    {menu.map((m) => (
-                        <Link
-                            key={m.path}
-                            href={m.path}
-                            className={`${m.bg} rounded-2xl p-3 text-center active:scale-[0.98] transition-all hover:shadow-md`}
-                        >
-                            <span
-                                className={`font-semibold text-[11px] ${m.text}`}
-                            >
-                                {m.label}
-                            </span>
-                        </Link>
-                    ))}
-                </div>
+                <RecapTabs />
 
                 <input
                     type="text"
                     placeholder="Cari nama atau NIS..."
                     value={search}
                     onChange={(e) => handleSearch(e.target.value)}
-                    className="w-full border border-slate-200 rounded-2xl px-5 py-3 text-sm focus:border-[#009788] focus:ring-4 focus:ring-teal-100 outline-none mb-4"
+                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 mb-4"
                 />
 
                 {/* 2 Kolom di desktop */}
@@ -156,7 +127,7 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                             </div>
                             <button
                                 onClick={() => handleLihat(s.nis)}
-                                className="text-xs bg-[#009788]/10 text-brand px-3 py-1.5 rounded-full font-medium hover:bg-[#009788]/20 transition shrink-0"
+                                className="text-xs bg-action/10 text-brand px-3 py-1.5 rounded-full font-medium hover:bg-action/20 transition shrink-0"
                             >
                                 Lihat
                             </button>
@@ -165,28 +136,7 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                 </div>
 
                 {/* Pagination */}
-                {dataSiswa.last_page > 1 && (
-                    <div className="flex items-center justify-between mt-4">
-                        <button
-                            onClick={() => navigate(dataSiswa.prev_page_url)}
-                            disabled={!dataSiswa.prev_page_url}
-                            className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-action to-action-end text-white shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                            Prev
-                        </button>
-                        <span className="text-xs text-slate-400">
-                            Halaman {dataSiswa.current_page} dari{" "}
-                            {dataSiswa.last_page}
-                        </span>
-                        <button
-                            onClick={() => navigate(dataSiswa.next_page_url)}
-                            disabled={!dataSiswa.next_page_url}
-                            className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-action to-action-end text-white shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                            Next
-                        </button>
-                    </div>
-                )}
+                <Pagination pageInfo={dataSiswa} label="Paginasi rekap siswa" />
 
                 {showPopup && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -194,7 +144,7 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                             className="absolute inset-0 bg-black/50"
                             onClick={closePopup}
                         ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-md p-6 border border-teal-100 max-h-[80vh] overflow-y-auto">
+                        <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-md p-6 border border-teal-100 max-h-[80vh] overflow-y-auto">
                             {loading ? (
                                 <p className="text-center text-slate-400 py-8">
                                     Memuat...
@@ -228,10 +178,12 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                                             </div>
                                         </div>
                                         <button
+                                            type="button"
                                             onClick={closePopup}
-                                            className="text-slate-400 hover:text-slate-600 text-lg"
+                                            aria-label="Tutup detail rekap"
+                                            className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
                                         >
-                                            &times;
+                                            <X className="size-4" aria-hidden="true" />
                                         </button>
                                     </div>
                                     <div className="space-y-2">
@@ -260,17 +212,17 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
                                                     </span>
                                                 </div>
                                                 <div className="text-[11px] text-slate-500 space-y-0.5">
-                                                    <Row
+                                                    <InfoRow
                                                         label="Total"
-                                                        value={`Rp ${d.total_nominal.toLocaleString()}`}
+                                                        value={formatRupiah(d.total_nominal)}
                                                     />
-                                                    <Row
+                                                    <InfoRow
                                                         label="Lunas"
-                                                        value={`Rp ${d.nominal_lunas.toLocaleString()}`}
+                                                        value={formatRupiah(d.nominal_lunas)}
                                                     />
-                                                    <Row
+                                                    <InfoRow
                                                         label="Belum"
-                                                        value={`Rp ${d.nominal_belum.toLocaleString()}`}
+                                                        value={formatRupiah(d.nominal_belum)}
                                                     />
                                                 </div>
                                             </div>
@@ -285,13 +237,4 @@ export default function StudentRecapView({ siswas, filters }: StudentListProps) 
         </>
     );
 }
-
-const Row = ({ label, value }: { label: string; value: ReactNode }) => (
-    <div className="flex justify-between">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-medium text-slate-600 text-right ml-4">
-            {value || "-"}
-        </span>
-    </div>
-);
 

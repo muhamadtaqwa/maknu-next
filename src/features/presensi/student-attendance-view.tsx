@@ -3,6 +3,7 @@
 import type { ChangeEvent } from "react";
 import type { StudentAttendanceProps } from "@/lib/screen-data";
 import { useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { errorMessage, useActionClient } from "@/lib/action-client";
 import toast from "react-hot-toast";
 
@@ -21,6 +22,8 @@ export default function StudentAttendanceView({
     const [selectedDate, setSelectedDate] = useState(tanggal);
     const [activeMode, setActiveMode] = useState(mode || "harian");
     const [activeTab, setActiveTab] = useState("hadir");
+    const [cancelId, setCancelId] = useState<string | null>(null);
+    const [cancelling, setCancelling] = useState(false);
 
     const [serverDate, setServerDate] = useState(tanggal);
     const [serverMode, setServerMode] = useState(mode);
@@ -63,11 +66,16 @@ export default function StudentAttendanceView({
         );
     };
 
-    const handleBatalkan = (id: string) => {
-        if (!confirm("Batalkan presensi ini?")) return;
-        remove(`/presensi-siswa/${id}`, {
+    const handleBatalkan = () => {
+        if (!cancelId) return;
+        setCancelling(true);
+        remove(`/presensi-siswa/${cancelId}`, {
             onSuccess: () => toast.success("Presensi dibatalkan."),
             onError: (errs) => toast.error(errorMessage(errs, "Gagal membatalkan.")),
+            onFinish: () => {
+                setCancelling(false);
+                setCancelId(null);
+            },
         });
     };
 
@@ -108,7 +116,7 @@ export default function StudentAttendanceView({
                             type="date"
                             value={selectedDate}
                             onChange={handleDateChange}
-                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                         />
                     </div>
                 )}
@@ -170,9 +178,7 @@ export default function StudentAttendanceView({
                                                 )}
                                                 {isAdmin && (
                                                     <button
-                                                        onClick={() =>
-                                                            handleBatalkan(p.id)
-                                                        }
+                                                        onClick={() => setCancelId(p.id)}
                                                         className="text-[11px] bg-red-50 text-danger hover:bg-red-500 hover:text-white border border-red-200 px-3 py-1 rounded-full font-semibold transition-all shrink-0"
                                                     >
                                                         Batal
@@ -309,7 +315,7 @@ export default function StudentAttendanceView({
                             <select
                                 value={bulan}
                                 onChange={handleBulanChange}
-                                className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                             >
                                 {Array.from(
                                     { length: 12 },
@@ -328,7 +334,7 @@ export default function StudentAttendanceView({
                             <select
                                 value={tahun}
                                 onChange={handleTahunChange}
-                                className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                             >
                                 {Array.from(
                                     { length: 5 },
@@ -398,6 +404,15 @@ export default function StudentAttendanceView({
                         </div>
                     </>
                 )}
+                <ConfirmDialog
+                    open={!!cancelId}
+                    title="Batalkan Presensi?"
+                    description="Catatan presensi siswa ini akan dihapus."
+                    confirmLabel="Ya, Batalkan"
+                    loading={cancelling}
+                    onConfirm={handleBatalkan}
+                    onClose={() => setCancelId(null)}
+                />
             </div>
         </>
     );

@@ -29,7 +29,7 @@ export default function DashboardView({
     const nama =
         user.role === "admin"
             ? "Admin Sekolah"
-            : user.siswa?.nama_lengkap || user.guru?.nama_lengkap || "User";
+            : user.siswa?.nama_lengkap || user.guru?.nama_lengkap || "Pengguna";
     const formatStatus = (status?: string | null) =>
         status ? status.charAt(0).toUpperCase() + status.slice(1) : "-";
 

@@ -4,6 +4,7 @@ import type { QrProps, AuthUser } from "@/lib/screen-data";
 import { useState, useEffect, useEffectEvent, useRef } from "react";
 import type { Html5Qrcode } from "html5-qrcode";
 import { QRCodeSVG } from "qrcode.react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { errorMessage, useActionClient } from "@/lib/action-client";
 import toast from "react-hot-toast";
 
@@ -12,6 +13,8 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
     const [scanning, setScanning] = useState(false);
     const [sending, setSending] = useState(false);
     const [activeTab, setActiveTab] = useState("guru");
+    const [cancelAction, setCancelAction] = useState<"masuk" | "pulang" | "siswa" | null>(null);
+    const [cancelling, setCancelling] = useState(false);
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const mountedRef = useRef(true);
     const qrRef = useRef<HTMLDivElement>(null);
@@ -87,7 +90,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                 {
                     onSuccess: () => {
                         playBeep();
-                        toast.success("Presensi berhasil!");
+                        toast.success("Presensi berhasil.");
                     },
                     onError: (errors) => {
                         toast.error(errorMessage(errors, "Presensi gagal."));
@@ -105,7 +108,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                 {
                     onSuccess: () => {
                         playBeep();
-                        toast.success("Presensi berhasil!");
+                        toast.success("Presensi berhasil.");
                     },
                     onError: (errors) => {
                         toast.error(errorMessage(errors, "Presensi gagal."));
@@ -171,37 +174,39 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
         setScanning(false);
     };
 
-    const handleBatalkanMasuk = () => {
-        if (!presensiHariIni) return;
-        if (!confirm("Batalkan jam masuk?")) return;
-        remove(`/presensi-guru/${presensiHariIni.id}/batalkan-masuk`, {
-            onSuccess: () => toast.success("Jam masuk dibatalkan."),
-            onError: (errors) => toast.error(errorMessage(errors, "Gagal membatalkan.")),
-        });
-    };
+    const handleBatalkanMasuk = () => setCancelAction("masuk");
+    const handleBatalkanPulang = () => setCancelAction("pulang");
+    const handleBatalkanSiswa = () => setCancelAction("siswa");
 
-    const handleBatalkanPulang = () => {
-        if (!presensiHariIni) return;
-        if (!confirm("Batalkan jam pulang?")) return;
-        remove(`/presensi-guru/${presensiHariIni.id}/batalkan-pulang`, {
-            onSuccess: () => toast.success("Jam pulang dibatalkan."),
+    const confirmCancel = () => {
+        if (!presensiHariIni || !cancelAction) return;
+        const path =
+            cancelAction === "masuk"
+                ? `/presensi-guru/${presensiHariIni.id}/batalkan-masuk`
+                : cancelAction === "pulang"
+                  ? `/presensi-guru/${presensiHariIni.id}/batalkan-pulang`
+                  : `/presensi-siswa/${presensiHariIni.id}`;
+        const successMsg =
+            cancelAction === "masuk"
+                ? "Jam masuk dibatalkan."
+                : cancelAction === "pulang"
+                  ? "Jam pulang dibatalkan."
+                  : "Presensi dibatalkan.";
+        setCancelling(true);
+        remove(path, {
+            onSuccess: () => toast.success(successMsg),
             onError: (errors) => toast.error(errorMessage(errors, "Gagal membatalkan.")),
-        });
-    };
-
-    const handleBatalkanSiswa = () => {
-        if (!presensiHariIni) return;
-        if (!confirm("Batalkan presensi?")) return;
-        remove(`/presensi-siswa/${presensiHariIni.id}`, {
-            onSuccess: () => toast.success("Presensi dibatalkan."),
-            onError: (errors) => toast.error(errorMessage(errors, "Gagal membatalkan.")),
+            onFinish: () => {
+                setCancelling(false);
+                setCancelAction(null);
+            },
         });
     };
 
     const downloadQRCode = (nama: string) => {
         const svg = qrRef.current?.querySelector("svg");
         if (!svg) {
-            toast.error("QR Code tidak ditemukan");
+            toast.error("QR Code tidak ditemukan.");
             return;
         }
 
@@ -233,18 +238,18 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                 link.click();
 
                 URL.revokeObjectURL(url);
-                toast.success("QR Code berhasil didownload!");
+                toast.success("QR Code berhasil diunduh.");
             };
 
             img.onerror = () => {
                 URL.revokeObjectURL(url);
-                toast.error("Gagal membuat QR Code");
+                toast.error("Gagal membuat QR Code.");
             };
 
             img.src = url;
         } catch (error) {
             console.error("Error downloading QR:", error);
-            toast.error("Gagal mendownload QR Code");
+            toast.error("Gagal mengunduh QR Code.");
         }
     };
 
@@ -294,7 +299,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                         </div>
 
                         {activeTab === "guru" ? (
-                            <div className="rounded-[30px] border border-teal-100 bg-surface px-6 py-4 shadow-2xl">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-6 py-4 shadow-sm">
                                 <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                     QR Guru
                                 </h3>
@@ -314,12 +319,12 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                         onClick={() => downloadQRCode("Guru")}
                                         className="bg-gradient-to-r from-action to-action-end text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg hover:scale-105 active:scale-95 transition-all"
                                     >
-                                        Download QR Guru
+                                        Unduh QR Guru
                                     </button>
                                 </div>
                             </div>
                         ) : (
-                            <div className="rounded-[30px] border border-teal-100 bg-surface px-6 py-4 shadow-2xl">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-6 py-4 shadow-sm">
                                 <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                     QR Siswa
                                 </h3>
@@ -339,7 +344,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                         onClick={() => downloadQRCode("Siswa")}
                                         className="bg-gradient-to-r from-action to-action-end text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg hover:scale-105 active:scale-95 transition-all"
                                     >
-                                        Download QR Siswa
+                                        Unduh QR Siswa
                                     </button>
                                 </div>
                             </div>
@@ -347,7 +352,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                     </>
                 ) : (
                     <>
-                        <div className="rounded-[30px] border border-teal-100 bg-surface px-6 py-4 shadow-2xl mb-4">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-6 py-4 shadow-sm mb-4">
                             <h3 className="mb-3 text-left font-semibold text-sm text-slate-700">
                                 Status Hari Ini
                             </h3>
@@ -477,6 +482,21 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                         )}
                     </>
                 )}
+                <ConfirmDialog
+                    open={!!cancelAction}
+                    title={
+                        cancelAction === "masuk"
+                            ? "Batalkan Jam Masuk?"
+                            : cancelAction === "pulang"
+                              ? "Batalkan Jam Pulang?"
+                              : "Batalkan Presensi?"
+                    }
+                    description="Catatan presensi hari ini akan diperbarui."
+                    confirmLabel="Ya, Batalkan"
+                    loading={cancelling}
+                    onConfirm={confirmCancel}
+                    onClose={() => setCancelAction(null)}
+                />
             </div>
         </>
     );

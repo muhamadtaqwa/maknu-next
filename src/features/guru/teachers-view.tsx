@@ -1,16 +1,21 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import type { FormEvent } from "react";
 import type { Teacher } from "@/lib/screen-data";
 import { useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { InfoRow } from "@/components/info-row";
 import { errorMessage, useActionClient, useActionForm } from "@/lib/action-client";
-import { Copy } from "lucide-react";
+import { useEscapeKey } from "@/lib/use-escape-key";
+import { Copy, X } from "lucide-react";
 import toast from "react-hot-toast";
 
 export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isAdmin: boolean }) {
     const { remove } = useActionClient();
     const [showModal, setShowModal] = useState(false);
     const [editData, setEditData] = useState<Teacher | null>(null);
+    const [deleteTarget, setDeleteTarget] = useState<{ id: string; nama: string } | null>(null);
+    const [deleting, setDeleting] = useState(false);
     const [search, setSearch] = useState("");
 
     const salin = (teks: string | null) => {
@@ -18,7 +23,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
         navigator.clipboard
             .writeText(teks)
             .then(() => {
-                toast.success("Tersalin!");
+                toast.success("Tersalin.");
             })
             .catch(() => {
                 toast.error("Gagal menyalin.");
@@ -69,31 +74,37 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
         setShowModal(false);
         reset();
     };
+
+    useEscapeKey(showModal, closeModal);
     const submit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         return editData
             ? put(`/guru/${editData.id}`, {
                   onSuccess: () => {
                       closeModal();
-                      toast.success("Guru berhasil diupdate!");
+                      toast.success("Guru berhasil diperbarui.");
                   },
-                  onError: (errs) => toast.error(errorMessage(errs, "Gagal mengupdate guru.")),
+                  onError: (errs) => toast.error(errorMessage(errs, "Gagal memperbarui guru.")),
               })
             : post("/guru", {
                   onSuccess: () => {
                       closeModal();
-                      toast.success("Guru berhasil ditambah!");
+                      toast.success("Guru berhasil ditambahkan.");
                   },
-                  onError: (errs) => toast.error(errorMessage(errs, "Gagal menambah guru.")),
+                  onError: (errs) => toast.error(errorMessage(errs, "Gagal menambahkan guru.")),
               });
     };
-    const handleDelete = (id: string, nama: string) => {
-        if (confirm(`Hapus guru "${nama}"?`)) {
-            remove(`/guru/${id}`, {
-                onSuccess: () => toast.success("Guru berhasil dihapus!"),
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus guru.")),
-            });
-        }
+    const handleDelete = () => {
+        if (!deleteTarget) return;
+        setDeleting(true);
+        remove(`/guru/${deleteTarget.id}`, {
+            onSuccess: () => toast.success("Guru berhasil dihapus."),
+            onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus guru.")),
+            onFinish: () => {
+                setDeleting(false);
+                setDeleteTarget(null);
+            },
+        });
     };
 
     const filtered = gurus.filter(
@@ -135,7 +146,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                         placeholder="Cari nama, NIK, atau username..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full border border-slate-200 rounded-2xl px-5 py-3 text-sm focus:border-[#009788] focus:ring-4 focus:ring-teal-100 outline-none"
+                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
 
@@ -148,7 +159,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                     {filtered.map((u) => (
                         <div
                             key={u.id}
-                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl hover:shadow-xl transition-shadow"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-shadow"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">
@@ -163,16 +174,16 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                     <div className="flex gap-1">
                                         <button
                                             onClick={() => openEdit(u)}
-                                            className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-[#009788]/10 hover:text-brand transition"
+                                            className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-action/10 hover:text-brand transition"
                                         >
                                             Edit
                                         </button>
                                         <button
                                             onClick={() =>
-                                                handleDelete(
-                                                    u.id,
-                                                    u.nama_lengkap,
-                                                )
+                                                setDeleteTarget({
+                                                    id: u.id,
+                                                    nama: u.nama_lengkap,
+                                                })
                                             }
                                             className="bg-red-50 text-danger px-2.5 py-1 rounded-lg text-xs hover:bg-red-100 transition"
                                         >
@@ -186,7 +197,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                             </h3>
                             <div className="text-[11px] text-slate-500 space-y-0.5">
                                 {u.user?.username && (
-                                    <Row
+                                    <InfoRow
                                         label="Username"
                                         value={u.user.username}
                                     />
@@ -211,13 +222,13 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                     </div>
                                 )}
                                 {(u.tempat_lahir || u.tanggal_lahir) && (
-                                    <Row
+                                    <InfoRow
                                         label="TTL"
                                         value={`${u.tempat_lahir || "-"}, ${formatTgl(u.tanggal_lahir) || "-"}`}
                                     />
                                 )}
                                 {u.jenis_kelamin && (
-                                    <Row
+                                    <InfoRow
                                         label="JK"
                                         value={
                                             u.jenis_kelamin === "laki-laki"
@@ -227,13 +238,13 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                     />
                                 )}
                                 {u.pendidikan_terakhir && (
-                                    <Row
+                                    <InfoRow
                                         label="Pendidikan"
                                         value={u.pendidikan_terakhir}
                                     />
                                 )}
                                 {u.status_kepegawaian && (
-                                    <Row
+                                    <InfoRow
                                         label="Kepegawaian"
                                         value={u.status_kepegawaian}
                                     />
@@ -271,10 +282,20 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                 className="fixed inset-0 bg-black/50"
                                 onClick={closeModal}
                             ></div>
-                            <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-sm md:max-w-2xl p-6 border border-teal-100 my-4">
-                                <h3 className="font-semibold text-lg mb-4">
-                                    {editData ? "Edit" : "Tambah"} Guru
-                                </h3>
+                            <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-sm md:max-w-2xl p-6 border border-teal-100 my-4">
+                                <div className="mb-4 flex items-center justify-between">
+                                    <h3 className="text-lg font-semibold text-slate-800">
+                                        {editData ? "Edit" : "Tambah"} Guru
+                                    </h3>
+                                    <button
+                                        type="button"
+                                        onClick={closeModal}
+                                        aria-label="Tutup modal guru"
+                                        className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                                    >
+                                        <X className="size-4" aria-hidden="true" />
+                                    </button>
+                                </div>
                                 <form
                                     onSubmit={submit}
                                     className="space-y-2.5 max-h-[70vh] md:max-h-[80vh] overflow-y-auto pr-1"
@@ -290,22 +311,23 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                             disabled={!!editData}
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="NIK"
                                             value={data.nik}
                                             onChange={(e) =>
                                                 setData("nik", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
-                                            placeholder="Nama Lengkap"
+                                            placeholder="Nama Lengkap *"
                                             value={data.nama_lengkap}
                                             onChange={(e) =>
                                                 setData(
@@ -313,7 +335,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                         />
                                         <input
@@ -326,7 +348,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
 
                                         <div>
@@ -342,7 +364,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                         </div>
 
@@ -354,7 +376,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">
                                                 Jenis Kelamin
@@ -375,7 +397,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">
                                                 Pendidikan Terakhir
@@ -401,7 +423,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
 
                                         <select
@@ -412,7 +434,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">
                                                 Status Kepegawaian
@@ -437,7 +459,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                         </div>
 
@@ -449,7 +471,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="aktif">Aktif</option>
                                             <option value="tidak aktif">
@@ -459,6 +481,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
 
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="Nomor HP"
                                             value={data.nomor_hp}
                                             onChange={(e) =>
@@ -467,12 +490,12 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         {!editData && (
                                             <input
                                                 type="password"
-                                                placeholder="Password"
+                                                placeholder="Password *"
                                                 value={data.password}
                                                 onChange={(e) =>
                                                     setData(
@@ -480,7 +503,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 required
                                             />
                                         )}
@@ -498,7 +521,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                             disabled={processing}
                                             className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-sm font-semibold shadow-lg transition disabled:opacity-50"
                                         >
-                                            {editData ? "Update" : "Simpan"}
+                                            {editData ? "Perbarui" : "Simpan"}
                                         </button>
                                     </div>
                                 </form>
@@ -506,17 +529,17 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                         </div>
                     </div>
                 )}
+                <ConfirmDialog
+                    open={!!deleteTarget}
+                    title="Hapus Guru?"
+                    description={deleteTarget ? `Data guru "${deleteTarget.nama}" akan dihapus permanen.` : undefined}
+                    confirmLabel="Hapus"
+                    loading={deleting}
+                    onConfirm={handleDelete}
+                    onClose={() => setDeleteTarget(null)}
+                />
             </div>
         </>
     );
 }
-
-const Row = ({ label, value }: { label: string; value: ReactNode }) => (
-    <div className="flex justify-between">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-medium text-slate-600 text-right ml-4">
-            {value || "-"}
-        </span>
-    </div>
-);
 

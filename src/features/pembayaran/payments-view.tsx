@@ -1,9 +1,15 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import type { FormEvent } from "react";
 import type { Bill, BillingProps } from "@/lib/screen-data";
 import { useState, useEffect, useRef } from "react";
+import { X } from "lucide-react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { InfoRow } from "@/components/info-row";
+import { Pagination } from "@/components/pagination";
 import { errorMessage, useActionClient, useActionForm } from "@/lib/action-client";
+import { formatRupiah } from "@/lib/format";
+import { useEscapeKey } from "@/lib/use-escape-key";
 import toast from "react-hot-toast";
 
 export default function PaymentsView({
@@ -34,6 +40,7 @@ export default function PaymentsView({
     const [deletingKategoriId, setDeletingKategoriId] = useState<string | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<{ id: string; nama: string } | null>(null);
     const [deleteKategoriTarget, setDeleteKategoriTarget] = useState<{ id: string; nama: string } | null>(null);
+    const [lunasiTarget, setLunasiTarget] = useState<Bill | null>(null);
     const [statusFilter, setStatusFilter] = useState(filters.status || "semua");
     const firstFieldRef = useRef<HTMLInputElement>(null);
     const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -129,6 +136,10 @@ export default function PaymentsView({
         clearErrors();
     };
 
+    useEscapeKey(showModal, closeModal);
+    useEscapeKey(showGenerate, () => setShowGenerate(false));
+    useEscapeKey(showKategori && !deleteKategoriTarget, () => setShowKategori(false));
+
     const submit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const finalData = { ...data };
@@ -147,20 +158,20 @@ export default function PaymentsView({
         if (editData) {
             put(`/pembayaran/${editData.id}`, finalData, {
                 onSuccess: () => {
-                    toast.success("Pembayaran diupdate!");
+                    toast.success("Pembayaran berhasil diperbarui.");
                     setShowModal(false);
                     setEditData(null);
                 },
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal mengupdate.")),
+                onError: (errs) => toast.error(errorMessage(errs, "Gagal memperbarui pembayaran.")),
                 onFinish: () => setSaving(false),
             });
         } else {
             post("/pembayaran", finalData, {
                 onSuccess: () => {
-                    toast.success("Pembayaran ditambah!");
+                    toast.success("Pembayaran berhasil ditambahkan.");
                     setShowModal(false);
                 },
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal menambah.")),
+                onError: (errs) => toast.error(errorMessage(errs, "Gagal menambahkan pembayaran.")),
                 onFinish: () => setSaving(false),
             });
         }
@@ -192,8 +203,8 @@ export default function PaymentsView({
         if (!deleteTarget) return;
         setDeletingId(deleteTarget.id);
         remove(`/pembayaran/${deleteTarget.id}`, {
-            onSuccess: () => toast.success("Pembayaran dihapus!"),
-            onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus.")),
+            onSuccess: () => toast.success("Pembayaran berhasil dihapus."),
+            onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus pembayaran.")),
             onFinish: () => {
                 setDeletingId(null);
                 setDeleteTarget(null);
@@ -226,7 +237,7 @@ export default function PaymentsView({
                 onSuccess: () => {
                     setShowCicilan(null);
                     setNominalCicilan("");
-                    toast.success("Cicilan berhasil!");
+                    toast.success("Cicilan berhasil dicatat.");
                 },
                 onError: (errs) => {
                     const msg = errorMessage(errs, "Gagal menyimpan cicilan.");
@@ -238,18 +249,20 @@ export default function PaymentsView({
         );
     };
 
-    const handleLunasi = (p: Bill) => {
-        const sisa = p.sisa || p.nominal;
-        if (!confirm(`Lunasi tagihan ini? (Rp ${sisa.toLocaleString()})`))
-            return;
-        setLunasiSubmittingId(p.id);
+    const handleLunasi = () => {
+        if (!lunasiTarget) return;
+        const sisa = lunasiTarget.sisa || lunasiTarget.nominal;
+        setLunasiSubmittingId(lunasiTarget.id);
         post(
-            `/pembayaran/${p.id}/cicilan`,
+            `/pembayaran/${lunasiTarget.id}/cicilan`,
             { nominal: sisa },
             {
-                onSuccess: () => toast.success("Tagihan dilunasi!"),
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal melunasi.")),
-                onFinish: () => setLunasiSubmittingId(null),
+                onSuccess: () => toast.success("Tagihan berhasil dilunasi."),
+                onError: (errs) => toast.error(errorMessage(errs, "Gagal melunasi tagihan.")),
+                onFinish: () => {
+                    setLunasiSubmittingId(null);
+                    setLunasiTarget(null);
+                },
             },
         );
     };
@@ -259,9 +272,9 @@ export default function PaymentsView({
         generateForm.post("/pembayaran/generate", {
             onSuccess: () => {
                 setShowGenerate(false);
-                toast.success("Tagihan digenerate!");
+                toast.success("Tagihan berhasil dibuat.");
             },
-            onError: (errs) => toast.error(errorMessage(errs, "Gagal generate.")),
+            onError: (errs) => toast.error(errorMessage(errs, "Gagal membuat tagihan.")),
         });
     };
 
@@ -272,7 +285,7 @@ export default function PaymentsView({
         setDeletingKategoriId(deleteKategoriTarget.id);
         remove(`/jenis-pembayaran/${deleteKategoriTarget.id}`, {
             onSuccess: () => {
-                toast.success("Kategori dihapus!");
+                toast.success("Kategori berhasil dihapus.");
                 setDeleteKategoriTarget(null);
                 setShowKategori(false);
             },
@@ -312,7 +325,7 @@ export default function PaymentsView({
                             onClick={() => setShowGenerate(true)}
                             className="bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-xs font-semibold shadow-lg"
                         >
-                            Generate
+                            Buat Massal
                         </button>
                         <button
                             onClick={openCreate}
@@ -329,7 +342,7 @@ export default function PaymentsView({
                         placeholder="Cari NIS, nama siswa, atau pembayaran..."
                         value={search}
                         onChange={(e) => handleSearch(e.target.value)}
-                        className="w-full border border-slate-200 rounded-2xl px-5 py-3 text-sm focus:border-[#009788] focus:ring-4 focus:ring-teal-100 outline-none"
+                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
 
@@ -349,7 +362,7 @@ export default function PaymentsView({
                                 { replace: true },
                             );
                         }}
-                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     >
                         <option value="semua">Semua Kategori</option>
                         {jenisPembayaran?.map((j) => (
@@ -362,7 +375,7 @@ export default function PaymentsView({
                     <select
                         value={statusFilter}
                         onChange={(e) => handleStatusFilter(e.target.value)}
-                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     >
                         <option value="semua">Semua Status</option>
                         <option value="belum">Belum</option>
@@ -378,35 +391,39 @@ export default function PaymentsView({
                             className="absolute inset-0 bg-black/50"
                             onClick={() => setShowKategori(false)}
                         ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-md p-6 border border-teal-100">
+                        <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-md p-6 border border-teal-100">
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="font-semibold text-lg">
                                     Kategori Tagihan
                                 </h3>
                                 <button
+                                    type="button"
                                     onClick={() => setShowKategori(false)}
-                                    className="text-slate-400 hover:text-slate-600 text-lg"
+                                    aria-label="Tutup modal kategori"
+                                    className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
                                 >
-                                    &times;
+                                    <X className="size-4" aria-hidden="true" />
                                 </button>
                             </div>
                             <div className="flex flex-wrap gap-2 mb-4">
                                 {jenisPembayaran?.map((j) => (
                                     <span
                                         key={j.id}
-                                        className="text-xs bg-[#009788]/10 text-brand px-3 py-1.5 rounded-full flex items-center gap-2"
+                                        className="text-xs bg-action/10 text-brand px-3 py-1.5 rounded-full flex items-center gap-2"
                                     >
                                         {j.nama}
                                         <button
+                                            type="button"
                                             onClick={() =>
                                                 confirmDeleteKategori(
                                                     j.id,
                                                     j.nama,
                                                 )
                                             }
-                                            className="text-danger hover:text-danger ml-1"
+                                            aria-label={`Hapus kategori ${j.nama}`}
+                                            className="text-danger hover:opacity-75"
                                         >
-                                            &times;
+                                            <X className="size-3.5" aria-hidden="true" />
                                         </button>
                                     </span>
                                 ))}
@@ -423,7 +440,7 @@ export default function PaymentsView({
                                             onSuccess: () => {
                                                 input.value = "";
                                                 toast.success(
-                                                    "Kategori ditambah!",
+                                                    "Kategori berhasil ditambahkan.",
                                                 );
                                                 setShowKategori(false);
                                             },
@@ -440,8 +457,8 @@ export default function PaymentsView({
                                 <input
                                     type="text"
                                     name="nama"
-                                    placeholder="Nama kategori baru..."
-                                    className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    placeholder="Nama kategori baru"
+                                    className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <button
@@ -463,16 +480,18 @@ export default function PaymentsView({
                             className="absolute inset-0 bg-black/50"
                             onClick={() => setShowGenerate(false)}
                         ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-md p-6 border border-teal-100">
+                        <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-md p-6 border border-teal-100">
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="font-semibold text-lg">
-                                    Generate Tagihan
+                                    Buat Tagihan Massal
                                 </h3>
                                 <button
+                                    type="button"
                                     onClick={() => setShowGenerate(false)}
-                                    className="text-slate-400 hover:text-slate-600 text-lg"
+                                    aria-label="Tutup modal buat tagihan massal"
+                                    className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
                                 >
-                                    &times;
+                                    <X className="size-4" aria-hidden="true" />
                                 </button>
                             </div>
                             <form
@@ -487,7 +506,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 >
                                     {jenisPembayaran?.map((j) => (
                                         <option key={j.id} value={j.nama}>
@@ -506,7 +525,7 @@ export default function PaymentsView({
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="Semester Gasal">
                                                 Semester Gasal
@@ -523,7 +542,7 @@ export default function PaymentsView({
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             {tahunList.map((t) => (
                                                 <option key={t} value={t}>
@@ -537,7 +556,7 @@ export default function PaymentsView({
                                 {!["SPP"].includes(generateForm.data.jenis) && (
                                     <input
                                         type="text"
-                                        placeholder="Nama Pembayaran"
+                                        placeholder="Nama Pembayaran *"
                                         value={
                                             generateForm.data.nama_pembayaran
                                         }
@@ -547,14 +566,14 @@ export default function PaymentsView({
                                                 e.target.value,
                                             )
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                 )}
 
                                 <input
                                     type="number"
-                                    placeholder="Nominal"
+                                    placeholder="Nominal *"
                                     value={generateForm.data.nominal}
                                     onChange={(e) =>
                                         generateForm.setData(
@@ -562,7 +581,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
@@ -575,7 +594,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 />
                                 <div className="flex gap-2 pt-2">
                                     <button
@@ -588,9 +607,9 @@ export default function PaymentsView({
                                     <button
                                         type="submit"
                                         disabled={generateForm.processing}
-                                        className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-sm font-semibold"
+                                        className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-sm font-semibold disabled:opacity-50"
                                     >
-                                        Generate
+                                        {generateForm.processing ? "Memproses..." : "Buat Massal"}
                                     </button>
                                 </div>
                             </form>
@@ -618,7 +637,7 @@ export default function PaymentsView({
                         return (
                             <div
                                 key={p.id}
-                                className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl"
+                                className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
                             >
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center gap-2">
@@ -635,7 +654,7 @@ export default function PaymentsView({
                                         <div className="flex gap-1">
                                             <button
                                                 onClick={() => openEdit(p)}
-                                                className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-[#009788]/10 hover:text-brand transition"
+                                                className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-action/10 hover:text-brand transition"
                                             >
                                                 Edit
                                             </button>
@@ -657,24 +676,24 @@ export default function PaymentsView({
                                     {p.nama_pembayaran}
                                 </h3>
                                 <div className="text-[11px] text-slate-500 space-y-0.5 mb-2">
-                                    <Row label="NIS" value={p.nis} />
-                                    <Row
+                                    <InfoRow label="NIS" value={p.nis} />
+                                    <InfoRow
                                         label="Siswa"
                                         value={p.siswa?.nama_lengkap}
                                     />
-                                    <Row
+                                    <InfoRow
                                         label="Nominal"
-                                        value={`Rp ${nominal.toLocaleString()}`}
+                                        value={formatRupiah(nominal)}
                                     />
                                     {dibayar > 0 && (
                                         <>
-                                            <Row
+                                            <InfoRow
                                                 label="Dibayar"
-                                                value={`Rp ${dibayar.toLocaleString()}`}
+                                                value={formatRupiah(dibayar)}
                                             />
-                                            <Row
+                                            <InfoRow
                                                 label="Sisa"
-                                                value={`Rp ${Math.max(0, nominal - dibayar).toLocaleString()}`}
+                                                value={formatRupiah(Math.max(0, nominal - dibayar))}
                                             />
                                         </>
                                     )}
@@ -700,8 +719,9 @@ export default function PaymentsView({
                                                     Cicilan
                                                 </button>
                                                 <button
+                                                    type="button"
                                                     onClick={() =>
-                                                        handleLunasi(p)
+                                                        setLunasiTarget(p)
                                                     }
                                                     disabled={lunasiSubmittingId === p.id}
                                                     className="text-[10px] bg-emerald-100 text-success px-2.5 py-1 rounded-lg disabled:opacity-50"
@@ -727,20 +747,22 @@ export default function PaymentsView({
                                                     );
                                                     setCicilanError("");
                                                 }}
-                                                className="flex-1 border border-slate-200 rounded-2xl px-4 py-2 text-sm"
+                                                className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <button
                                                 onClick={() => handleCicilan(p)}
                                                 disabled={cicilanSubmitting}
-                                                className="bg-amber-500 text-white px-4 py-2 rounded-2xl text-sm disabled:opacity-50"
+                                                className="bg-amber-500 text-white px-4 py-2.5 rounded-2xl text-sm disabled:opacity-50"
                                             >
                                                 {cicilanSubmitting ? "..." : "Bayar"}
                                             </button>
                                             <button
+                                                type="button"
                                                 onClick={() => setShowCicilan(null)}
-                                                className="text-slate-400"
+                                                aria-label="Tutup input cicilan"
+                                                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
                                             >
-                                                ✕
+                                                <X className="size-4" aria-hidden="true" />
                                             </button>
                                         </div>
                                         {cicilanError && (
@@ -756,28 +778,7 @@ export default function PaymentsView({
                 </div>
 
                 {/* Pagination */}
-                {pembayaran.last_page > 1 && (
-                    <div className="flex items-center justify-between mt-4">
-                        <button
-                            onClick={() => navigate(pembayaran.prev_page_url)}
-                            disabled={!pembayaran.prev_page_url}
-                            className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-action to-action-end text-white shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                            Prev
-                        </button>
-                        <span className="text-xs text-slate-400">
-                            Halaman {pembayaran.current_page} dari{" "}
-                            {pembayaran.last_page}
-                        </span>
-                        <button
-                            onClick={() => navigate(pembayaran.next_page_url)}
-                            disabled={!pembayaran.next_page_url}
-                            className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-action to-action-end text-white shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                            Next
-                        </button>
-                    </div>
-                )}
+                <Pagination pageInfo={pembayaran} label="Paginasi pembayaran" />
 
                 {/* Tambah/Edit Modal */}
                 {showModal && isAdmin && (
@@ -786,16 +787,18 @@ export default function PaymentsView({
                             className="absolute inset-0 bg-black/50"
                             onClick={closeModal}
                         ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-md p-6 border border-teal-100">
+                        <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-md p-6 border border-teal-100">
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="font-semibold text-lg">
                                     {editData ? "Edit" : "Tambah"} Pembayaran
                                 </h3>
                                 <button
+                                    type="button"
                                     onClick={closeModal}
-                                    className="text-slate-400 hover:text-slate-600 text-lg"
+                                    aria-label="Tutup modal pembayaran"
+                                    className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
                                 >
-                                    &times;
+                                    <X className="size-4" aria-hidden="true" />
                                 </button>
                             </div>
                             <form onSubmit={submit} className="space-y-3">
@@ -806,11 +809,11 @@ export default function PaymentsView({
                                             setData("nis", e.target.value)
                                         }
                                         disabled={loadingSiswas}
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface disabled:opacity-60"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:opacity-60"
                                         required
                                     >
                                         <option value="">
-                                            {loadingSiswas ? "Memuat siswa..." : "Pilih Siswa"}
+                                            {loadingSiswas ? "Memuat siswa..." : "Pilih Siswa *"}
                                         </option>
                                         {siswas.map((s) => (
                                             <option key={s.nis} value={s.nis}>
@@ -823,7 +826,7 @@ export default function PaymentsView({
                                         type="text"
                                         value={data.nis}
                                         disabled
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm disabled:bg-slate-50"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none disabled:bg-slate-50"
                                     />
                                 )}
 
@@ -832,7 +835,7 @@ export default function PaymentsView({
                                     onChange={(e) =>
                                         setData("jenis", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 >
                                     {jenisPembayaran?.map((j) => (
                                         <option key={j.id} value={j.nama}>
@@ -851,7 +854,7 @@ export default function PaymentsView({
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="Semester Gasal">
                                                 Semester Gasal
@@ -865,7 +868,7 @@ export default function PaymentsView({
                                             onChange={(e) =>
                                                 setData("tahun", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             {tahunList.map((t) => (
                                                 <option key={t} value={t}>
@@ -879,7 +882,7 @@ export default function PaymentsView({
                                 {(editData || !["SPP"].includes(data.jenis)) && (
                                     <input
                                         type="text"
-                                        placeholder="Nama Pembayaran"
+                                        placeholder="Nama Pembayaran *"
                                         value={data.nama_pembayaran}
                                         onChange={(e) =>
                                             setData(
@@ -887,19 +890,19 @@ export default function PaymentsView({
                                                 e.target.value,
                                             )
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                 )}
 
                                 <input
                                     type="number"
-                                    placeholder="Nominal"
+                                    placeholder="Nominal *"
                                     value={data.nominal}
                                     onChange={(e) =>
                                         setData("nominal", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
@@ -911,7 +914,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 />
                                 <div className="flex gap-2 pt-2">
                                     <button
@@ -926,7 +929,7 @@ export default function PaymentsView({
                                         disabled={saving}
                                         className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-sm font-semibold disabled:opacity-50"
                                     >
-                                        {saving ? "Menyimpan..." : editData ? "Update" : "Simpan"}
+                                        {saving ? "Menyimpan..." : editData ? "Perbarui" : "Simpan"}
                                     </button>
                                 </div>
                             </form>
@@ -934,88 +937,42 @@ export default function PaymentsView({
                     </div>
                 )}
 
-                {/* Delete Pembayaran Modal */}
-                {deleteTarget && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                        <div
-                            className="absolute inset-0 bg-black/50"
-                            onClick={() => setDeleteTarget(null)}
-                        ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-sm p-6 border border-teal-100 text-center">
-                            <h3 className="font-semibold text-lg">
-                                Hapus Pembayaran?
-                            </h3>
-                            <p className="text-sm text-slate-500 mt-2">
-                                Data ini akan dihapus permanen.
-                            </p>
-                            <div className="flex gap-2 pt-4">
-                                <button
-                                    onClick={() => setDeleteTarget(null)}
-                                    className="flex-1 border border-slate-200 py-2.5 rounded-2xl text-sm"
-                                >
-                                    Batal
-                                </button>
-                                <button
-                                    onClick={handleDelete}
-                                    disabled={!!deletingId}
-                                    className="flex-1 bg-red-500 text-white py-2.5 rounded-2xl text-sm font-semibold"
-                                >
-                                    {deletingId ? "Menghapus..." : "Hapus"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                )}
+                <ConfirmDialog
+                    open={!!deleteTarget}
+                    title="Hapus Pembayaran?"
+                    description={deleteTarget ? `Tagihan "${deleteTarget.nama}" akan dihapus permanen.` : undefined}
+                    confirmLabel="Hapus"
+                    loading={!!deletingId}
+                    onConfirm={handleDelete}
+                    onClose={() => setDeleteTarget(null)}
+                />
 
-                {/* Delete Kategori Modal */}
-                {deleteKategoriTarget && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                        <div
-                            className="absolute inset-0 bg-black/50"
-                            onClick={() => setDeleteKategoriTarget(null)}
-                        ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-sm p-6 border border-teal-100 text-center">
-                            <h3 className="font-semibold text-lg">
-                                Hapus Kategori?
-                            </h3>
-                            <p className="text-sm text-slate-500 mt-2">
-                                Kategori{" "}
-                                <strong>{deleteKategoriTarget.nama}</strong>{" "}
-                                akan dihapus permanen.
-                            </p>
-                            <div className="flex gap-2 pt-4">
-                                <button
-                                    onClick={() =>
-                                        setDeleteKategoriTarget(null)
-                                    }
-                                    className="flex-1 border border-slate-200 py-2.5 rounded-2xl text-sm"
-                                >
-                                    Batal
-                                </button>
-                                <button
-                                    onClick={handleDeleteKategori}
-                                    disabled={!!deletingKategoriId}
-                                    className="flex-1 bg-red-500 text-white py-2.5 rounded-2xl text-sm font-semibold"
-                                >
-                                    {deletingKategoriId
-                                        ? "Menghapus..."
-                                        : "Hapus"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                )}
+                <ConfirmDialog
+                    open={!!deleteKategoriTarget}
+                    title="Hapus Kategori?"
+                    description={deleteKategoriTarget ? `Kategori "${deleteKategoriTarget.nama}" akan dihapus permanen.` : undefined}
+                    confirmLabel="Hapus"
+                    loading={!!deletingKategoriId}
+                    onConfirm={handleDeleteKategori}
+                    onClose={() => setDeleteKategoriTarget(null)}
+                />
+
+                <ConfirmDialog
+                    open={!!lunasiTarget}
+                    title="Lunasi Tagihan?"
+                    description={
+                        lunasiTarget
+                            ? `Catat pelunasan sebesar ${formatRupiah(lunasiTarget.sisa || lunasiTarget.nominal)} untuk "${lunasiTarget.nama_pembayaran}"?`
+                            : undefined
+                    }
+                    confirmLabel="Lunasi"
+                    variant="primary"
+                    loading={!!lunasiTarget && lunasiSubmittingId === lunasiTarget.id}
+                    onConfirm={handleLunasi}
+                    onClose={() => setLunasiTarget(null)}
+                />
             </div>
         </>
     );
 }
-
-const Row = ({ label, value }: { label: string; value: ReactNode }) => (
-    <div className="flex justify-between">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-medium text-slate-600 text-right ml-4">
-            {value || "-"}
-        </span>
-    </div>
-);
 

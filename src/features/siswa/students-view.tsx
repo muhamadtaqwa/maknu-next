@@ -1,11 +1,15 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import type { FormEvent } from "react";
 import type { StudentListProps, Student } from "@/lib/screen-data";
 import type { Wilayah } from "@/lib/wilayah";
 import { useState, useEffect, useRef } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { InfoRow } from "@/components/info-row";
+import { Pagination } from "@/components/pagination";
 import { errorMessage, useActionClient, useActionForm } from "@/lib/action-client";
-import { Copy } from "lucide-react";
+import { useEscapeKey } from "@/lib/use-escape-key";
+import { Copy, X } from "lucide-react";
 import toast from "react-hot-toast";
 import {
     getProvinsi,
@@ -18,6 +22,8 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
     const { navigate, remove } = useActionClient();
     const [showModal, setShowModal] = useState(false);
     const [editData, setEditData] = useState<Student | null>(null);
+    const [deleteTarget, setDeleteTarget] = useState<{ id: string; nama: string } | null>(null);
+    const [deleting, setDeleting] = useState(false);
     const [search, setSearch] = useState(filters.search || "");
 
     const [provinsiList, setProvinsiList] = useState<Wilayah[]>([]);
@@ -38,7 +44,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
         navigator.clipboard
             .writeText(teks)
             .then(() => {
-                toast.success("Tersalin!");
+                toast.success("Tersalin.");
             })
             .catch(() => {
                 toast.error("Gagal menyalin.");
@@ -211,31 +217,37 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
         setShowModal(false);
         reset();
     };
+
+    useEscapeKey(showModal, closeModal);
     const submit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         return editData
             ? put(`/siswa/${editData.id}`, {
                   onSuccess: () => {
                       closeModal();
-                      toast.success("Siswa berhasil diupdate!");
+                      toast.success("Siswa berhasil diperbarui.");
                   },
-                  onError: (errs) => toast.error(errorMessage(errs, "Gagal mengupdate siswa.")),
+                  onError: (errs) => toast.error(errorMessage(errs, "Gagal memperbarui siswa.")),
               })
             : post("/siswa", {
                   onSuccess: () => {
                       closeModal();
-                      toast.success("Siswa berhasil ditambah!");
+                      toast.success("Siswa berhasil ditambahkan.");
                   },
-                  onError: (errs) => toast.error(errorMessage(errs, "Gagal menambah siswa.")),
+                  onError: (errs) => toast.error(errorMessage(errs, "Gagal menambahkan siswa.")),
               });
     };
-    const handleDelete = (id: string, nama: string) => {
-        if (confirm(`Hapus siswa "${nama}"?`)) {
-            remove(`/siswa/${id}`, {
-                onSuccess: () => toast.success("Siswa berhasil dihapus!"),
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus siswa.")),
-            });
-        }
+    const handleDelete = () => {
+        if (!deleteTarget) return;
+        setDeleting(true);
+        remove(`/siswa/${deleteTarget.id}`, {
+            onSuccess: () => toast.success("Siswa berhasil dihapus."),
+            onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus siswa.")),
+            onFinish: () => {
+                setDeleting(false);
+                setDeleteTarget(null);
+            },
+        });
     };
 
     const formatTgl = (tgl: string | null | undefined) => {
@@ -267,10 +279,10 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                 <div className="mb-4">
                     <input
                         type="text"
-                        placeholder="Cari nama atau NIS..."
+                        placeholder="Cari nama, NIS, NIK, atau kelas..."
                         value={search}
                         onChange={(e) => handleSearch(e.target.value)}
-                        className="w-full border border-slate-200 rounded-2xl px-5 py-3 text-sm focus:border-[#009788] focus:ring-4 focus:ring-teal-100 outline-none"
+                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
 
@@ -283,11 +295,11 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                     {siswas.data.map((siswa) => (
                         <div
                             key={siswa.id}
-                            className="rounded-[30px] border border-teal-100 bg-surface px-4 py-2.5 shadow-2xl hover:shadow-xl transition-shadow"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-shadow"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-xs bg-[#009788]/10 text-brand px-2.5 py-1 rounded-full font-medium">
+                                    <span className="text-xs bg-action/10 text-brand px-2.5 py-1 rounded-full font-medium">
                                         {siswa.nis}
                                     </span>
                                     <span
@@ -305,16 +317,16 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                     <div className="flex gap-1">
                                         <button
                                             onClick={() => openEdit(siswa)}
-                                            className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-[#009788]/10 hover:text-brand transition"
+                                            className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs hover:bg-action/10 hover:text-brand transition"
                                         >
                                             Edit
                                         </button>
                                         <button
                                             onClick={() =>
-                                                handleDelete(
-                                                    siswa.id,
-                                                    siswa.nama_lengkap,
-                                                )
+                                                setDeleteTarget({
+                                                    id: siswa.id,
+                                                    nama: siswa.nama_lengkap,
+                                                })
                                             }
                                             className="bg-red-50 text-danger px-2.5 py-1 rounded-lg text-xs hover:bg-red-100 transition"
                                         >
@@ -328,7 +340,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                             </h3>
                             <div className="text-[11px] text-slate-500 space-y-0.5">
                                 {siswa.kelas && (
-                                    <Row label="Kelas" value={siswa.kelas} />
+                                    <InfoRow label="Kelas" value={siswa.kelas} />
                                 )}
                                 {siswa.nik && (
                                     <div className="flex justify-between">
@@ -351,13 +363,13 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                 )}
                                 {(siswa.tempat_lahir ||
                                     siswa.tanggal_lahir) && (
-                                    <Row
+                                    <InfoRow
                                         label="TTL"
                                         value={`${siswa.tempat_lahir || "-"}, ${formatTgl(siswa.tanggal_lahir) || "-"}`}
                                     />
                                 )}
                                 {siswa.jenis_kelamin && (
-                                    <Row
+                                    <InfoRow
                                         label="JK"
                                         value={
                                             siswa.jenis_kelamin === "laki-laki"
@@ -367,19 +379,19 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                     />
                                 )}
                                 {siswa.program_studi && (
-                                    <Row
+                                    <InfoRow
                                         label="Jurusan"
                                         value={siswa.program_studi}
                                     />
                                 )}
                                 {siswa.angkatan && (
-                                    <Row
+                                    <InfoRow
                                         label="Angkatan"
                                         value={siswa.angkatan}
                                     />
                                 )}
                                 {siswa.tahun_masuk && (
-                                    <Row
+                                    <InfoRow
                                         label="Tahun Masuk"
                                         value={siswa.tahun_masuk}
                                     />
@@ -411,28 +423,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                 </div>
 
                 {/* Pagination */}
-                {siswas.last_page > 1 && (
-                    <div className="flex items-center justify-between mt-4">
-                        <button
-                            onClick={() => navigate(siswas.prev_page_url)}
-                            disabled={!siswas.prev_page_url}
-                            className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-action to-action-end text-white shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                            Prev
-                        </button>
-                        <span className="text-xs text-slate-400">
-                            Halaman {siswas.current_page} dari{" "}
-                            {siswas.last_page}
-                        </span>
-                        <button
-                            onClick={() => navigate(siswas.next_page_url)}
-                            disabled={!siswas.next_page_url}
-                            className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-action to-action-end text-white shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                            Next
-                        </button>
-                    </div>
-                )}
+                <Pagination pageInfo={siswas} label="Paginasi data siswa" />
 
                 {showModal && isAdmin && (
                     <div className="fixed inset-0 z-50 overflow-y-auto">
@@ -441,10 +432,20 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                 className="fixed inset-0 bg-black/50"
                                 onClick={closeModal}
                             ></div>
-                            <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-sm md:max-w-5xl p-6 border border-teal-100 my-4">
-                                <h3 className="font-semibold text-lg mb-4">
-                                    {editData ? "Edit" : "Tambah"} Siswa
-                                </h3>
+                            <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-sm md:max-w-5xl p-6 border border-teal-100 my-4">
+                                <div className="mb-4 flex items-center justify-between">
+                                    <h3 className="text-lg font-semibold text-slate-800">
+                                        {editData ? "Edit" : "Tambah"} Siswa
+                                    </h3>
+                                    <button
+                                        type="button"
+                                        onClick={closeModal}
+                                        aria-label="Tutup modal siswa"
+                                        className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                                    >
+                                        <X className="size-4" aria-hidden="true" />
+                                    </button>
+                                </div>
                                 <form
                                     onSubmit={submit}
                                     className="space-y-3 max-h-[70vh] md:max-h-[80vh] overflow-y-auto pr-1"
@@ -457,22 +458,23 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("nis", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                             disabled={!!editData}
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="NIK"
                                             value={data.nik}
                                             onChange={(e) =>
                                                 setData("nik", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
-                                            placeholder="Nama Lengkap"
+                                            placeholder="Nama Lengkap *"
                                             value={data.nama_lengkap}
                                             onChange={(e) =>
                                                 setData(
@@ -480,7 +482,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                         />
                                         <input
@@ -493,7 +495,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="date"
@@ -504,7 +506,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <select
                                             value={data.jenis_kelamin}
@@ -514,7 +516,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                         >
                                             <option value="">
@@ -537,7 +539,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
 
                                         <select
@@ -547,7 +549,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                         >
                                             <option value="">Provinsi</option>
                                             {provinsiList.map((p) => (
@@ -567,7 +569,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             disabled={!data.provinsi}
                                         >
                                             <option value="">Kabupaten</option>
@@ -588,7 +590,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             disabled={!data.kabupaten}
                                         >
                                             <option value="">Kecamatan</option>
@@ -607,7 +609,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("desa", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             disabled={!data.kecamatan}
                                         >
                                             <option value="">Desa</option>
@@ -629,7 +631,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">Jurusan</option>
                                             {prodiList.map((p) => (
@@ -645,7 +647,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("kelas", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -657,10 +659,11 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="Tahun Masuk"
                                             value={data.tahun_masuk}
                                             onChange={(e) =>
@@ -669,10 +672,11 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="Nomor HP"
                                             value={data.nomor_hp}
                                             onChange={(e) =>
@@ -681,7 +685,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <select
                                             value={data.status}
@@ -691,7 +695,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="aktif">Aktif</option>
                                             <option value="tidak aktif">
@@ -708,10 +712,11 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="NIK Ayah"
                                             value={data.nik_ayah}
                                             onChange={(e) =>
@@ -720,7 +725,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -732,7 +737,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -744,10 +749,11 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="NIK Ibu"
                                             value={data.nik_ibu}
                                             onChange={(e) =>
@@ -756,7 +762,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -768,10 +774,11 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
+                                            inputMode="numeric"
                                             placeholder="No HP Orang Tua"
                                             value={data.no_hp_orang_tua}
                                             onChange={(e) =>
@@ -780,12 +787,12 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         {!editData && (
                                             <input
                                                 type="password"
-                                                placeholder="Password"
+                                                placeholder="Password *"
                                                 value={data.password}
                                                 onChange={(e) =>
                                                     setData(
@@ -793,7 +800,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 required
                                             />
                                         )}
@@ -811,7 +818,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             disabled={processing}
                                             className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-2.5 rounded-2xl text-sm font-semibold shadow-lg transition disabled:opacity-50"
                                         >
-                                            {editData ? "Update" : "Simpan"}
+                                            {editData ? "Perbarui" : "Simpan"}
                                         </button>
                                     </div>
                                 </form>
@@ -819,17 +826,17 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                         </div>
                     </div>
                 )}
+                <ConfirmDialog
+                    open={!!deleteTarget}
+                    title="Hapus Siswa?"
+                    description={deleteTarget ? `Data siswa "${deleteTarget.nama}" beserta presensi & pembayarannya akan dihapus permanen.` : undefined}
+                    confirmLabel="Hapus"
+                    loading={deleting}
+                    onConfirm={handleDelete}
+                    onClose={() => setDeleteTarget(null)}
+                />
             </div>
         </>
     );
 }
-
-const Row = ({ label, value }: { label: string; value: ReactNode }) => (
-    <div className="flex justify-between">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-medium text-slate-600 text-right ml-4">
-            {value || "-"}
-        </span>
-    </div>
-);
 

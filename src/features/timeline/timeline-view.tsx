@@ -3,13 +3,20 @@
 import type { FormEvent } from "react";
 import type { Agenda } from "@/lib/screen-data";
 import { useState } from "react";
+import { X } from "lucide-react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { errorMessage, useActionClient, useActionForm } from "@/lib/action-client";
+import { useEscapeKey } from "@/lib/use-escape-key";
 import toast from "react-hot-toast";
 
 export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]; isAdmin: boolean }) {
     const { remove } = useActionClient();
     const [showForm, setShowForm] = useState(false);
     const [editId, setEditId] = useState<string | null>(null);
+    const [deleteTarget, setDeleteTarget] = useState<Agenda | null>(null);
+    const [deleting, setDeleting] = useState(false);
+
+    useEscapeKey(showForm, () => setShowForm(false));
 
     const { data, setData, post, put, reset, processing } = useActionForm({
         tanggal: "",
@@ -40,26 +47,30 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                   onSuccess: () => {
                       reset();
                       setShowForm(false);
-                      toast.success("Acara diupdate!");
+                      toast.success("Acara berhasil diperbarui.");
                   },
-                  onError: (errs) => toast.error(errorMessage(errs, "Gagal mengupdate.")),
+                  onError: (errs) => toast.error(errorMessage(errs, "Gagal memperbarui acara.")),
               })
             : post("/timeline", {
                   onSuccess: () => {
                       reset();
                       setShowForm(false);
-                      toast.success("Acara ditambah!");
+                      toast.success("Acara berhasil ditambahkan.");
                   },
-                  onError: (errs) => toast.error(errorMessage(errs, "Gagal menambah.")),
+                  onError: (errs) => toast.error(errorMessage(errs, "Gagal menambahkan acara.")),
               });
     };
-    const handleDelete = (id: string) => {
-        if (confirm("Hapus acara?")) {
-            remove(`/timeline/${id}`, {
-                onSuccess: () => toast.success("Acara dihapus!"),
-                onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus.")),
-            });
-        }
+    const handleDelete = () => {
+        if (!deleteTarget) return;
+        setDeleting(true);
+        remove(`/timeline/${deleteTarget.id}`, {
+            onSuccess: () => toast.success("Acara berhasil dihapus."),
+            onError: (errs) => toast.error(errorMessage(errs, "Gagal menghapus acara.")),
+            onFinish: () => {
+                setDeleting(false);
+                setDeleteTarget(null);
+            },
+        });
     };
 
     return (
@@ -85,10 +96,20 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                             className="absolute inset-0 bg-black/50"
                             onClick={() => setShowForm(false)}
                         ></div>
-                        <div className="relative bg-surface rounded-[30px] shadow-2xl w-full max-w-md p-8 border border-teal-100">
-                            <h3 className="font-semibold text-lg mb-4">
-                                {editId ? "Edit" : "Tambah"} Acara
-                            </h3>
+                        <div className="relative bg-surface rounded-3xl shadow-xl w-full max-w-md p-6 border border-teal-100">
+                            <div className="mb-4 flex items-center justify-between">
+                                <h3 className="text-lg font-semibold text-slate-800">
+                                    {editId ? "Edit" : "Tambah"} Acara
+                                </h3>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowForm(false)}
+                                    aria-label="Tutup modal acara"
+                                    className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                                >
+                                    <X className="size-4" aria-hidden="true" />
+                                </button>
+                            </div>
                             <form onSubmit={submit} className="space-y-3">
                                 <div className="grid grid-cols-2 gap-2">
                                     <input
@@ -97,7 +118,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                         onChange={(e) =>
                                             setData("tanggal", e.target.value)
                                         }
-                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                     <input
@@ -106,27 +127,27 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                         onChange={(e) =>
                                             setData("waktu", e.target.value)
                                         }
-                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     />
                                 </div>
                                 <input
                                     type="text"
-                                    placeholder="Nama acara..."
+                                    placeholder="Nama Acara *"
                                     value={data.acara}
                                     onChange={(e) =>
                                         setData("acara", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
                                     type="text"
-                                    placeholder="Tempat..."
+                                    placeholder="Tempat"
                                     value={data.tempat}
                                     onChange={(e) =>
                                         setData("tempat", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 />
                                 <div className="flex gap-2 pt-2">
                                     <button
@@ -141,7 +162,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                         disabled={processing}
                                         className="flex-1 bg-gradient-to-r from-action to-action-end text-white py-3 rounded-2xl text-sm font-semibold"
                                     >
-                                        {editId ? "Update" : "Simpan"}
+                                        {editId ? "Perbarui" : "Simpan"}
                                     </button>
                                 </div>
                             </form>
@@ -149,7 +170,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                     </div>
                 )}
 
-                <div className="relative pl-6 ml-[7px] space-y-3 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-0.5 before:bg-[#009788]/20">
+                <div className="relative pl-6 ml-[7px] space-y-3 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-0.5 before:bg-action/20">
                     {timeline.length === 0 && (
                         <p className="text-slate-400 text-sm">
                             Belum ada acara
@@ -187,9 +208,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                                 Edit
                                             </button>
                                             <button
-                                                onClick={() =>
-                                                    handleDelete(item.id)
-                                                }
+                                                onClick={() => setDeleteTarget(item)}
                                                 className="text-xs text-danger py-0.5 border-t border-slate-100"
                                             >
                                                 Hapus
@@ -201,6 +220,15 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                         </div>
                     ))}
                 </div>
+                <ConfirmDialog
+                    open={!!deleteTarget}
+                    title="Hapus Acara?"
+                    description={deleteTarget ? `Acara "${deleteTarget.acara}" akan dihapus permanen.` : undefined}
+                    confirmLabel="Hapus"
+                    loading={deleting}
+                    onConfirm={handleDelete}
+                    onClose={() => setDeleteTarget(null)}
+                />
             </div>
         </>
     );
