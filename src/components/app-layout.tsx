@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { InstallButton } from "@/components/install-button";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -297,6 +298,10 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                 {m.label}
                             </Link>
                         ))}
+                        <InstallButton
+                            onAction={() => setSidebarOpen(false)}
+                            className="w-full flex items-center gap-3 px-3 py-1 rounded-xl text-sm font-medium text-brand hover:bg-action/5"
+                        />
                         <ThemeToggle
                             showLabel
                             iconClassName="size-4"
@@ -425,6 +430,11 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                             {!sidebarCollapsed && m.label}
                         </Link>
                     ))}
+                    <InstallButton
+                        showLabel={!sidebarCollapsed}
+                        title={sidebarCollapsed ? "Instal Aplikasi" : ""}
+                        className={`w-full flex items-center px-3 py-1 rounded-xl text-xs font-medium text-brand hover:bg-action/5 transition-colors ${sidebarCollapsed ? "justify-center" : "gap-3"}`}
+                    />
                     <ThemeToggle
                         showLabel={!sidebarCollapsed}
                         iconClassName="size-4"

@@ -7,6 +7,7 @@ import { useActionForm } from "@/lib/action-client";
 import { useEscapeKey } from "@/lib/use-escape-key";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { InstallButton } from "@/components/install-button";
 import { Eye, EyeOff, X } from "lucide-react";
 
 export default function LoginForm({ currentYear }: { currentYear: number }) {
@@ -196,6 +197,10 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                 </Button>
                             </form>
                         </div>
+
+                        <InstallButton
+                            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border border-teal-100 bg-surface py-2.5 text-sm font-semibold text-brand shadow-sm transition hover:bg-action/5"
+                        />
 
                         <p className="mt-6 text-center text-sm text-slate-500 md:hidden">
                             © {currentYear} MAK NU 01 Kota Semarang

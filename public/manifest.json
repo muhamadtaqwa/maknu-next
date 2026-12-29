@@ -1,6 +1,6 @@
 {
-    "name": "MAK NU 01 Kota Semarang",
-    "short_name": "MAK NU 01",
+    "name": "MAK NU 01 Mobile",
+    "short_name": "MAK NU 01 Mobile",
     "description": "Sistem Informasi MAK NU 01 Kota Semarang",
     "start_url": "/",
     "display": "standalone",

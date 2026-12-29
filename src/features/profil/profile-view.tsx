@@ -6,6 +6,7 @@ import type { Wilayah } from "@/lib/wilayah";
 import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { InfoRow } from "@/components/info-row";
+import { InstallButton } from "@/components/install-button";
 import { errorMessage, useActionClient, useActionForm } from "@/lib/action-client";
 import { useEscapeKey } from "@/lib/use-escape-key";
 import toast from "react-hot-toast";
@@ -382,8 +383,11 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                         </div>
                     )}
 
-                    {/* Kolom 3: Logout */}
-                    <div className="space-y-4">
+                    {/* Kolom 3: Instal Aplikasi & Keluar */}
+                    <div className="space-y-3">
+                        <InstallButton
+                            className="w-full flex items-center justify-center gap-2 rounded-2xl border border-teal-100 bg-surface py-3 text-sm font-semibold text-brand shadow-sm hover:bg-action/5 transition"
+                        />
                         <button
                             onClick={handleLogout}
                             className="w-full bg-red-500 text-white py-3 rounded-2xl text-sm font-semibold shadow-lg hover:bg-red-600 transition"

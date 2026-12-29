@@ -14,10 +14,10 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "MAK NU 01 Kota Semarang",
+  title: "MAK NU 01 Mobile",
   manifest: "/manifest.json",
   icons: { icon: "/images/icon-192.png", apple: "/images/icon-192.png" },
-  appleWebApp: { title: "MAK NU 01", capable: true },
+  appleWebApp: { title: "MAK NU 01 Mobile", capable: true },
 };
 
 export const viewport: Viewport = { themeColor: "#009788", viewportFit: "cover" };
