@@ -282,7 +282,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                         placeholder="Cari nama, NIS, NIK, atau kelas..."
                         value={search}
                         onChange={(e) => handleSearch(e.target.value)}
-                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
 
@@ -295,7 +295,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                     {siswas.data.map((siswa) => (
                         <div
                             key={siswa.id}
-                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-shadow"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm hover:shadow-md transition-shadow"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">
@@ -338,7 +338,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                             <h3 className="font-semibold text-sm truncate mb-2">
                                 {siswa.nama_lengkap}
                             </h3>
-                            <div className="text-[11px] text-slate-500 space-y-0.5">
+                            <div className="text-xs text-slate-500 space-y-0.5">
                                 {siswa.kelas && (
                                     <InfoRow label="Kelas" value={siswa.kelas} />
                                 )}
@@ -458,7 +458,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("nis", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                             disabled={!!editData}
                                         />
@@ -470,7 +470,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("nik", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -482,7 +482,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                         />
                                         <input
@@ -495,7 +495,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="date"
@@ -506,7 +506,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <select
                                             value={data.jenis_kelamin}
@@ -516,7 +516,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                         >
                                             <option value="">
@@ -539,7 +539,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
 
                                         <select
@@ -549,7 +549,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                         >
                                             <option value="">Provinsi</option>
                                             {provinsiList.map((p) => (
@@ -569,7 +569,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             disabled={!data.provinsi}
                                         >
                                             <option value="">Kabupaten</option>
@@ -590,7 +590,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             disabled={!data.kabupaten}
                                         >
                                             <option value="">Kecamatan</option>
@@ -609,7 +609,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("desa", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             disabled={!data.kecamatan}
                                         >
                                             <option value="">Desa</option>
@@ -631,7 +631,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">Jurusan</option>
                                             {prodiList.map((p) => (
@@ -647,7 +647,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                             onChange={(e) =>
                                                 setData("kelas", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -659,7 +659,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -672,7 +672,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -685,7 +685,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <select
                                             value={data.status}
@@ -695,7 +695,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="aktif">Aktif</option>
                                             <option value="tidak aktif">
@@ -712,7 +712,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -725,7 +725,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -737,7 +737,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -749,7 +749,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -762,7 +762,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -774,7 +774,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -787,7 +787,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         {!editData && (
                                             <input
@@ -800,7 +800,7 @@ export default function StudentsView({ siswas, filters, isAdmin }: StudentListPr
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 required
                                             />
                                         )}

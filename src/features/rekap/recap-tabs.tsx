@@ -22,7 +22,7 @@ export function RecapTabs() {
             href={tab.path}
             prefetch={false}
             aria-current={isActive ? "page" : undefined}
-            className={`rounded-2xl p-2.5 text-center text-[11px] font-semibold transition-all hover:shadow-md active:scale-[0.98] ${
+            className={`rounded-2xl px-2.5 py-1.5 text-center text-xs font-semibold transition-all hover:shadow-md active:scale-[0.98] ${
               isActive ? `${tab.active} shadow-sm` : tab.idle
             }`}
           >

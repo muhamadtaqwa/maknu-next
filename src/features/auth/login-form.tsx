@@ -114,7 +114,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                         }
                                         disabled={processing}
                                         placeholder="Masukkan Username"
-                                        className="w-full rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
+                                        className="w-full rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
                                     />
                                     {errors.username && (
                                         <p className="mt-1.5 text-sm text-danger">
@@ -149,7 +149,7 @@ export default function LoginForm({ currentYear }: { currentYear: number }) {
                                             }
                                             disabled={processing}
                                             placeholder="Masukkan Password"
-                                            className="w-full rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 pr-12 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
+                                            className="w-full rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 pr-12 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70"
                                         />
                                         <button
                                             type="button"

@@ -342,7 +342,7 @@ export default function PaymentsView({
                         placeholder="Cari NIS, nama siswa, atau pembayaran..."
                         value={search}
                         onChange={(e) => handleSearch(e.target.value)}
-                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
 
@@ -362,7 +362,7 @@ export default function PaymentsView({
                                 { replace: true },
                             );
                         }}
-                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     >
                         <option value="semua">Semua Kategori</option>
                         {jenisPembayaran?.map((j) => (
@@ -375,7 +375,7 @@ export default function PaymentsView({
                     <select
                         value={statusFilter}
                         onChange={(e) => handleStatusFilter(e.target.value)}
-                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     >
                         <option value="semua">Semua Status</option>
                         <option value="belum">Belum</option>
@@ -458,13 +458,13 @@ export default function PaymentsView({
                                     type="text"
                                     name="nama"
                                     placeholder="Nama kategori baru"
-                                    className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <button
                                     type="submit"
                                     disabled={kategoriSubmitting}
-                                    className="bg-gradient-to-r from-action to-action-end text-white px-5 py-2.5 rounded-2xl text-sm font-semibold disabled:opacity-50"
+                                    className="bg-gradient-to-r from-action to-action-end text-white px-4 py-2.5 rounded-2xl text-sm font-semibold disabled:opacity-50"
                                 >
                                     {kategoriSubmitting ? "..." : "Tambah"}
                                 </button>
@@ -506,7 +506,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 >
                                     {jenisPembayaran?.map((j) => (
                                         <option key={j.id} value={j.nama}>
@@ -525,7 +525,7 @@ export default function PaymentsView({
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="Semester Gasal">
                                                 Semester Gasal
@@ -542,7 +542,7 @@ export default function PaymentsView({
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             {tahunList.map((t) => (
                                                 <option key={t} value={t}>
@@ -566,7 +566,7 @@ export default function PaymentsView({
                                                 e.target.value,
                                             )
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                 )}
@@ -581,7 +581,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
@@ -594,7 +594,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 />
                                 <div className="flex gap-2 pt-2">
                                     <button
@@ -637,7 +637,7 @@ export default function PaymentsView({
                         return (
                             <div
                                 key={p.id}
-                                className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+                                className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm"
                             >
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center gap-2">
@@ -675,7 +675,7 @@ export default function PaymentsView({
                                 <h3 className="font-semibold text-sm truncate mb-2">
                                     {p.nama_pembayaran}
                                 </h3>
-                                <div className="text-[11px] text-slate-500 space-y-0.5 mb-2">
+                                <div className="text-xs text-slate-500 space-y-0.5 mb-2">
                                     <InfoRow label="NIS" value={p.nis} />
                                     <InfoRow
                                         label="Siswa"
@@ -714,7 +714,7 @@ export default function PaymentsView({
                                                     onClick={() =>
                                                         openCicilan(p.id)
                                                     }
-                                                    className="text-[10px] bg-amber-100 text-warning px-2.5 py-1 rounded-lg"
+                                                    className="text-xs bg-amber-100 text-warning px-2.5 py-1 rounded-lg"
                                                 >
                                                     Cicilan
                                                 </button>
@@ -724,7 +724,7 @@ export default function PaymentsView({
                                                         setLunasiTarget(p)
                                                     }
                                                     disabled={lunasiSubmittingId === p.id}
-                                                    className="text-[10px] bg-emerald-100 text-success px-2.5 py-1 rounded-lg disabled:opacity-50"
+                                                    className="text-xs bg-emerald-100 text-success px-2.5 py-1 rounded-lg disabled:opacity-50"
                                                 >
                                                     {lunasiSubmittingId === p.id
                                                         ? "..."
@@ -747,7 +747,7 @@ export default function PaymentsView({
                                                     );
                                                     setCicilanError("");
                                                 }}
-                                                className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <button
                                                 onClick={() => handleCicilan(p)}
@@ -809,7 +809,7 @@ export default function PaymentsView({
                                             setData("nis", e.target.value)
                                         }
                                         disabled={loadingSiswas}
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:opacity-60"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 disabled:opacity-60"
                                         required
                                     >
                                         <option value="">
@@ -826,7 +826,7 @@ export default function PaymentsView({
                                         type="text"
                                         value={data.nis}
                                         disabled
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none disabled:bg-slate-50"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none disabled:bg-slate-50"
                                     />
                                 )}
 
@@ -835,7 +835,7 @@ export default function PaymentsView({
                                     onChange={(e) =>
                                         setData("jenis", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 >
                                     {jenisPembayaran?.map((j) => (
                                         <option key={j.id} value={j.nama}>
@@ -854,7 +854,7 @@ export default function PaymentsView({
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="Semester Gasal">
                                                 Semester Gasal
@@ -868,7 +868,7 @@ export default function PaymentsView({
                                             onChange={(e) =>
                                                 setData("tahun", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             {tahunList.map((t) => (
                                                 <option key={t} value={t}>
@@ -890,7 +890,7 @@ export default function PaymentsView({
                                                 e.target.value,
                                             )
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                 )}
@@ -902,7 +902,7 @@ export default function PaymentsView({
                                     onChange={(e) =>
                                         setData("nominal", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
@@ -914,7 +914,7 @@ export default function PaymentsView({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 />
                                 <div className="flex gap-2 pt-2">
                                     <button

@@ -116,7 +116,7 @@ export default function TeacherAttendanceView({
                             type="date"
                             value={selectedDate}
                             onChange={handleDateChange}
-                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                         />
                     </div>
                 )}
@@ -154,7 +154,7 @@ export default function TeacherAttendanceView({
                                 {hadir.map((p) => (
                                     <div
                                         key={p.id}
-                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
+                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm"
                                     >
                                         <div className="flex items-center justify-between mb-2 gap-2">
                                             <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -168,7 +168,7 @@ export default function TeacherAttendanceView({
                                             {isAdmin && (
                                                 <button
                                                     onClick={() => setCancelId(p.id)}
-                                                    className="text-[11px] bg-red-50 text-danger hover:bg-red-500 hover:text-white border border-red-200 px-3 py-1 rounded-full font-semibold transition-all shrink-0"
+                                                    className="text-xs bg-red-50 text-danger hover:bg-red-500 hover:text-white border border-red-200 px-3 py-1 rounded-full font-semibold transition-all shrink-0"
                                                 >
                                                     Batal
                                                 </button>
@@ -209,7 +209,7 @@ export default function TeacherAttendanceView({
                                 {belumHadir.map((p) => (
                                     <div
                                         key={p.guru_id}
-                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
+                                        className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm"
                                     >
                                         <div className="flex items-center gap-2 min-w-0">
                                             <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0">
@@ -234,7 +234,7 @@ export default function TeacherAttendanceView({
                                 <select
                                     value={bulan}
                                     onChange={handleBulanChange}
-                                    className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 >
                                     {Array.from(
                                         { length: 12 },
@@ -253,7 +253,7 @@ export default function TeacherAttendanceView({
                                 <select
                                     value={tahun}
                                     onChange={handleTahunChange}
-                                    className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 >
                                     {Array.from(
                                         { length: 5 },
@@ -282,7 +282,7 @@ export default function TeacherAttendanceView({
                             {rekap.map((r) => (
                                 <div
                                     key={r.guru_id}
-                                    className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm"
+                                    className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm"
                                 >
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -298,7 +298,7 @@ export default function TeacherAttendanceView({
                                                 <p className="text-sm font-bold text-success">
                                                     {r.total_hadir}
                                                 </p>
-                                                <p className="text-[10px] text-slate-400">
+                                                <p className="text-xs text-slate-400">
                                                     Hadir
                                                 </p>
                                             </div>
@@ -306,7 +306,7 @@ export default function TeacherAttendanceView({
                                                 <p className="text-sm font-bold text-danger">
                                                     {r.total_tidak}
                                                 </p>
-                                                <p className="text-[10px] text-slate-400">
+                                                <p className="text-xs text-slate-400">
                                                     Tidak
                                                 </p>
                                             </div>

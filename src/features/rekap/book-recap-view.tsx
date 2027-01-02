@@ -16,7 +16,7 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                 </h2>
 
                 <div className="space-y-2 mb-4">
-                    <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
+                    <div className="rounded-2xl bg-surface px-4 py-1.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">
                             Total Semua
                         </span>
@@ -24,13 +24,13 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                             {formatRupiah(totalSemua)}
                         </span>
                     </div>
-                    <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
+                    <div className="rounded-2xl bg-surface px-4 py-1.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">Lunas</span>
                         <span className="text-base font-extrabold text-success font-mono tracking-tight">
                             {formatRupiah(totalLunas)}
                         </span>
                     </div>
-                    <div className="rounded-2xl bg-surface px-4 py-2.5 shadow-sm flex justify-between items-center">
+                    <div className="rounded-2xl bg-surface px-4 py-1.5 shadow-sm flex justify-between items-center">
                         <span className="text-sm text-slate-500">
                             Belum Lunas
                         </span>
@@ -55,7 +55,7 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                     {rekap.map((s) => (
                         <div
                             key={s.nis}
-                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-all"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm hover:shadow-md transition-all"
                         >
                             {/* Header card - perbaikan nama panjang */}
                             <div className="flex items-start justify-between mb-3 gap-2">
@@ -87,7 +87,7 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                                     {s.per_buku.map((k) => (
                                         <div
                                             key={k.id}
-                                            className="flex justify-between text-[11px] bg-slate-50 rounded-lg px-3 py-1.5"
+                                            className="flex justify-between text-xs bg-slate-50 rounded-lg px-3 py-1.5"
                                         >
                                             <span className="text-slate-500 break-words mr-2">
                                                 {k.nama_pembayaran}
@@ -104,7 +104,7 @@ export default function BookRecapView({ rekap, pageInfo, totalSemua, totalLunas,
                                 </div>
                             )}
 
-                            <div className="text-[11px] text-slate-500 space-y-0.5 border-t border-slate-100 pt-2 mt-2">
+                            <div className="text-xs text-slate-500 space-y-0.5 border-t border-slate-100 pt-2 mt-2">
                                 <InfoRow
                                     label="Total"
                                     value={formatRupiah(s.total_nominal)}

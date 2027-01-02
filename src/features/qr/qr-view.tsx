@@ -299,7 +299,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                         </div>
 
                         {activeTab === "guru" ? (
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-6 py-4 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                                 <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                     QR Guru
                                 </h3>
@@ -324,7 +324,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                 </div>
                             </div>
                         ) : (
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-6 py-4 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
                                 <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                     QR Siswa
                                 </h3>
@@ -352,7 +352,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                     </>
                 ) : (
                     <>
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-6 py-4 shadow-sm mb-4">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm mb-4">
                             <h3 className="mb-3 text-left font-semibold text-sm text-slate-700">
                                 Status Hari Ini
                             </h3>
@@ -400,7 +400,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                                         onClick={
                                                             handleBatalkanMasuk
                                                         }
-                                                        className="text-[10px] bg-red-500 text-white px-3 py-1 rounded-full font-semibold hover:bg-red-600 transition-all"
+                                                        className="text-xs bg-red-500 text-white px-3 py-1 rounded-full font-semibold hover:bg-red-600 transition-all"
                                                     >
                                                         Batal
                                                     </button>
@@ -423,7 +423,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                                         onClick={
                                                             handleBatalkanPulang
                                                         }
-                                                        className="text-[10px] bg-red-500 text-white px-3 py-1 rounded-full font-semibold hover:bg-red-600 transition-all"
+                                                        className="text-xs bg-red-500 text-white px-3 py-1 rounded-full font-semibold hover:bg-red-600 transition-all"
                                                     >
                                                         Batal
                                                     </button>
@@ -446,7 +446,7 @@ export default function QrView({ user, presensiHariIni }: QrProps & { user: Auth
                                             </span>
                                             <button
                                                 onClick={handleBatalkanSiswa}
-                                                className="text-[10px] bg-red-500 text-white px-3 py-1 rounded-full font-semibold hover:bg-red-600 transition-all"
+                                                className="text-xs bg-red-500 text-white px-3 py-1 rounded-full font-semibold hover:bg-red-600 transition-all"
                                             >
                                                 Batal
                                             </button>

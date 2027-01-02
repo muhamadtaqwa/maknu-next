@@ -146,7 +146,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                         placeholder="Cari nama, NIK, atau username..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                     />
                 </div>
 
@@ -159,7 +159,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                     {filtered.map((u) => (
                         <div
                             key={u.id}
-                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm hover:shadow-md transition-shadow"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm hover:shadow-md transition-shadow"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">
@@ -195,7 +195,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                             <h3 className="font-semibold text-sm truncate mb-2">
                                 {u.nama_lengkap}
                             </h3>
-                            <div className="text-[11px] text-slate-500 space-y-0.5">
+                            <div className="text-xs text-slate-500 space-y-0.5">
                                 {u.user?.username && (
                                     <InfoRow
                                         label="Username"
@@ -311,7 +311,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                             disabled={!!editData}
                                         />
@@ -323,7 +323,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                             onChange={(e) =>
                                                 setData("nik", e.target.value)
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         <input
                                             type="text"
@@ -335,7 +335,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             required
                                         />
                                         <input
@@ -348,7 +348,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
 
                                         <div>
@@ -364,7 +364,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                         </div>
 
@@ -376,7 +376,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">
                                                 Jenis Kelamin
@@ -397,7 +397,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">
                                                 Pendidikan Terakhir
@@ -423,7 +423,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
 
                                         <select
@@ -434,7 +434,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="">
                                                 Status Kepegawaian
@@ -459,7 +459,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                         </div>
 
@@ -471,7 +471,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         >
                                             <option value="aktif">Aktif</option>
                                             <option value="tidak aktif">
@@ -490,7 +490,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                            className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         />
                                         {!editData && (
                                             <input
@@ -503,7 +503,7 @@ export default function TeachersView({ gurus, isAdmin }: { gurus: Teacher[]; isA
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 required
                                             />
                                         )}

@@ -118,7 +118,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                         onChange={(e) =>
                                             setData("tanggal", e.target.value)
                                         }
-                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                     <input
@@ -127,7 +127,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                         onChange={(e) =>
                                             setData("waktu", e.target.value)
                                         }
-                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     />
                                 </div>
                                 <input
@@ -137,7 +137,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                     onChange={(e) =>
                                         setData("acara", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
@@ -147,7 +147,7 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                                     onChange={(e) =>
                                         setData("tempat", e.target.value)
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                 />
                                 <div className="flex gap-2 pt-2">
                                     <button
@@ -178,11 +178,11 @@ export default function TimelineView({ timeline, isAdmin }: { timeline: Agenda[]
                     )}
                     {timeline.map((item) => (
                         <div key={item.id} className="relative">
-                            <div className="absolute -left-[31px] top-6 w-4 h-4 bg-action rounded-full border-2 border-white shadow"></div>
-                            <div className="bg-surface rounded-2xl border border-teal-100 shadow-sm px-3 py-2">
+                            <div className="absolute -left-[31px] top-5 w-4 h-4 bg-action rounded-full border-2 border-white shadow"></div>
+                            <div className="bg-surface rounded-2xl border border-teal-100 shadow-sm px-4 py-1.5">
                                 <div className="flex justify-between items-start">
                                     <div className="flex-1">
-                                        <p className="text-[11px] text-brand font-medium">
+                                        <p className="text-xs text-brand font-medium">
                                             {new Date(
                                                 item.tanggal,
                                             ).toLocaleDateString("id-ID", {

@@ -54,7 +54,7 @@ export function ConfirmDialog({
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
-        className="relative w-full max-w-sm rounded-3xl border border-teal-100 bg-surface p-5 text-center shadow-xl"
+        className="relative w-full max-w-sm rounded-3xl border border-teal-100 bg-surface p-6 text-center shadow-xl"
       >
         <h3 id="confirm-dialog-title" className="text-base font-semibold text-slate-800">
           {title}

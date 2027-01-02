@@ -37,7 +37,7 @@ export default function DashboardView({
         <>
             <div className="space-y-4">
                 {/* Header */}
-                <div className="rounded-2xl bg-gradient-to-r from-action to-action-end px-4 py-3 text-white shadow-lg">
+                <div className="rounded-2xl bg-gradient-to-r from-action to-action-end px-4 py-2 text-white shadow-lg">
                     <h1 className="text-lg font-bold">
                         Assalamu&apos;alaikum, {nama}
                     </h1>
@@ -53,84 +53,84 @@ export default function DashboardView({
                 {/* ========== ADMIN ========== */}
                 {user.role === "admin" && (
                     <>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Total Siswa
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.totalSiswa || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Total Guru
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.totalGuru || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Siswa Putra
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.siswaPutra || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Siswa Putri
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.siswaPutri || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Belum Bayar
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-emphasis">
+                                <p className="mt-0.5 text-lg font-bold text-emphasis">
                                     {stats?.totalBelumBayar || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Sudah Bayar
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-success">
+                                <p className="mt-0.5 text-lg font-bold text-success">
                                     {stats?.totalSudahBayar || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     User Aktif
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-indigo-500">
+                                <p className="mt-0.5 text-lg font-bold text-indigo-500">
                                     {stats?.userAktif || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Total User
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-purple-500">
+                                <p className="mt-0.5 text-lg font-bold text-purple-500">
                                     {stats?.totalUser || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Kunjungan Hari Ini
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-warning">
+                                <p className="mt-0.5 text-lg font-bold text-warning">
                                     {stats?.kunjunganHariIni || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Total Kunjungan
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-pink-500">
+                                <p className="mt-0.5 text-lg font-bold text-pink-500">
                                     {stats?.totalKunjungan || 0}
                                 </p>
                             </div>
@@ -139,7 +139,7 @@ export default function DashboardView({
                         {/* Grafik Kehadiran - Desktop sejajar */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* Grafik Siswa - Bar Chart */}
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                                 <h2 className="text-sm font-bold text-slate-700 mb-2">
                                     Kehadiran Siswa Minggu Ini
                                 </h2>
@@ -154,14 +154,19 @@ export default function DashboardView({
                                             tick={{ fontSize: 11, fill: "var(--app-chart-text)" }}
                                         />
                                         <Tooltip />
-                                        <Legend />
+                                        <Legend
+                                            iconSize={10}
+                                            wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }}
+                                        />
                                         <Bar
                                             dataKey="hadir"
+                                            name="Hadir"
                                             fill="#10b981"
                                             radius={[4, 4, 0, 0]}
                                         />
                                         <Bar
                                             dataKey="tidak"
+                                            name="Tidak Hadir"
                                             fill="#ef4444"
                                             radius={[4, 4, 0, 0]}
                                         />
@@ -170,7 +175,7 @@ export default function DashboardView({
                             </div>
 
                             {/* Grafik Guru - Area Chart Model Saham */}
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                                 <h2 className="text-sm font-bold text-slate-700 mb-2">
                                     Kehadiran Guru Minggu Ini
                                 </h2>
@@ -230,7 +235,10 @@ export default function DashboardView({
                                             hide
                                         />
                                         <Tooltip />
-                                        <Legend />
+                                        <Legend
+                                            iconSize={10}
+                                            wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }}
+                                        />
                                         <Area
                                             type="monotone"
                                             dataKey="hadir"
@@ -256,7 +264,7 @@ export default function DashboardView({
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-2">
                                 Aktivitas Terbaru
                             </h2>
@@ -276,7 +284,7 @@ export default function DashboardView({
                                                 <div className="w-1.5 h-1.5 rounded-full bg-action shrink-0"></div>
                                                 {item.teks}
                                             </div>
-                                            <span className="text-slate-400 text-[10px] shrink-0 ml-2">
+                                            <span className="text-slate-400 text-xs shrink-0 ml-2">
                                                 {item.waktu}
                                             </span>
                                         </div>
@@ -290,60 +298,60 @@ export default function DashboardView({
                 {user.role === "guru" && (
                     <>
                         <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Username
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {user.username}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Status
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-success">
+                                <p className="mt-0.5 text-lg font-bold text-success">
                                     {formatStatus(user.guru?.status)}
                                 </p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Total Siswa
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.totalSiswa || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Total Guru
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.totalGuru || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Siswa Putra
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.siswaPutra || 0}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Siswa Putri
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {stats?.siswaPutri || 0}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-2">
                                 Presensi Siswa Minggu Ini
                             </h2>
@@ -358,14 +366,19 @@ export default function DashboardView({
                                         tick={{ fontSize: 11, fill: "var(--app-chart-text)" }}
                                     />
                                     <Tooltip />
-                                    <Legend />
+                                    <Legend
+                                        iconSize={10}
+                                        wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }}
+                                    />
                                     <Bar
                                         dataKey="hadir"
+                                        name="Hadir"
                                         fill="#10b981"
                                         radius={[4, 4, 0, 0]}
                                     />
                                     <Bar
                                         dataKey="tidak"
+                                        name="Tidak Hadir"
                                         fill="#ef4444"
                                         radius={[4, 4, 0, 0]}
                                     />
@@ -373,7 +386,7 @@ export default function DashboardView({
                             </ResponsiveContainer>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-3">
                                 Presensi Bulan Ini
                             </h2>
@@ -388,32 +401,32 @@ export default function DashboardView({
                 {user.role === "siswa" && (
                     <>
                         <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     NIS
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-brand">
+                                <p className="mt-0.5 text-lg font-bold text-brand">
                                     {user.siswa?.nis}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-2 shadow-sm">
-                                <p className="text-[11px] text-slate-400">
+                            <div className="rounded-2xl border border-teal-100 bg-surface px-3 py-1.5 shadow-sm">
+                                <p className="text-xs text-slate-400">
                                     Status
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-success">
+                                <p className="mt-0.5 text-lg font-bold text-success">
                                     {formatStatus(user.siswa?.status)}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-3">
                                 Presensi Bulan Ini
                             </h2>
                             <CalendarPresensi data={presensiSiswa || []} />
                         </div>
 
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-3 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2 shadow-sm">
                             <h2 className="text-sm font-bold text-slate-700 mb-2">
                                 Presensi Minggu Ini
                             </h2>
@@ -428,14 +441,19 @@ export default function DashboardView({
                                         tick={{ fontSize: 11, fill: "var(--app-chart-text)" }}
                                     />
                                     <Tooltip />
-                                    <Legend />
+                                    <Legend
+                                        iconSize={10}
+                                        wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }}
+                                    />
                                     <Bar
                                         dataKey="hadir"
+                                        name="Hadir"
                                         fill="#10b981"
                                         radius={[4, 4, 0, 0]}
                                     />
                                     <Bar
                                         dataKey="tidak"
+                                        name="Tidak Hadir"
                                         fill="#ef4444"
                                         radius={[4, 4, 0, 0]}
                                     />
@@ -497,7 +515,7 @@ function LiveClock() {
     }, []);
 
     return (
-        <div className="mt-3 pt-3 border-t border-white/20 space-y-0.5 min-h-[3.5rem]">
+        <div className="mt-2 pt-2 border-t border-white/20 space-y-0.5 min-h-[3rem]">
             {time && (
                 <>
                     <p className="text-xs text-white/80">
@@ -561,7 +579,7 @@ function CalendarPresensi({ data }: { data: string[] }) {
                 {namaHari.map((h) => (
                     <div
                         key={h}
-                        className="text-center text-[10px] text-slate-400 font-medium"
+                        className="text-center text-[11px] text-slate-400 font-medium"
                     >
                         {h}
                     </div>

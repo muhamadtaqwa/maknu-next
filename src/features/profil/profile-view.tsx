@@ -204,7 +204,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
             <div className="max-w-6xl mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
                     {/* Kolom 1: Card Profil */}
-                    <div className="rounded-2xl bg-gradient-to-br from-action to-action-end px-6 py-4 shadow-md text-white text-center">
+                    <div className="rounded-2xl bg-gradient-to-br from-action to-action-end px-4 py-3 shadow-md text-white text-center">
                         <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center text-3xl font-bold mb-3 border-2 border-white/30 mx-auto">
                             {profil?.nama_lengkap?.charAt(0) || "A"}
                         </div>
@@ -225,7 +225,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
 
                     {/* Kolom 2: Informasi Profil / Ganti Password */}
                     {(user.role === "guru" || user.role === "siswa") && (
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-5 py-3.5 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm">
                             <div className="flex items-center justify-between mb-3">
                                 <h3 className="font-semibold text-sm text-slate-700 flex items-center gap-2">
                                     Informasi Profil
@@ -338,7 +338,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                     )}
 
                     {user.role === "admin" && (
-                        <div className="rounded-2xl border border-teal-100 bg-surface px-5 py-3.5 shadow-sm">
+                        <div className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm">
                             <h3 className="font-semibold text-sm text-slate-700 mb-3">
                                 Ganti Password User
                             </h3>
@@ -356,7 +356,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <input
@@ -369,7 +369,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
                                 <button
@@ -432,7 +432,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                 e.target.value,
                                             )
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     />
                                     {user.role === "guru" && (
@@ -448,7 +448,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <div className="grid grid-cols-2 gap-2">
                                                 <input
@@ -461,7 +461,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                                 <input
                                                     type="date"
@@ -472,7 +472,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                             </div>
                                             <select
@@ -483,7 +483,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             >
                                                 <option value="">
                                                     Pilih Jenis Kelamin
@@ -503,7 +503,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             >
                                                 <option value="">
                                                     Pendidikan Terakhir
@@ -528,7 +528,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <input
                                                 type="text"
@@ -541,7 +541,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                         </>
                                     )}
@@ -558,7 +558,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <div className="grid grid-cols-2 gap-2">
                                                 <input
@@ -571,7 +571,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                                 <input
                                                     type="date"
@@ -582,7 +582,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                             </div>
                                             <select
@@ -593,7 +593,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             >
                                                 <option value="">
                                                     Pilih Jenis Kelamin
@@ -615,7 +615,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
 
                                             <select
@@ -625,7 +625,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                             >
                                                 <option value="">
                                                     Provinsi
@@ -647,7 +647,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                                 disabled={!data.provinsi}
                                             >
                                                 <option value="">
@@ -670,7 +670,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                                 disabled={!data.kabupaten}
                                             >
                                                 <option value="">
@@ -694,7 +694,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100 capitalize"
                                                 disabled={!data.kecamatan}
                                             >
                                                 <option value="">Desa</option>
@@ -716,7 +716,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             >
                                                 <option value="">
                                                     Pilih Jurusan
@@ -732,7 +732,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                 placeholder="Kelas (diatur admin)"
                                                 value={siswaProfile?.kelas || ""}
                                                 disabled
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none bg-slate-50 text-slate-500 cursor-not-allowed"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none bg-slate-50 text-slate-500 cursor-not-allowed"
                                             />
                                             <input
                                                 type="text"
@@ -744,7 +744,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <input
                                                 type="text"
@@ -757,7 +757,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <hr className="border-slate-100" />
                                             <p className="text-xs font-semibold text-slate-500">
@@ -773,7 +773,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <div className="grid grid-cols-2 gap-2">
                                                 <input
@@ -787,7 +787,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                                 <input
                                                     type="text"
@@ -799,7 +799,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                             </div>
                                             <input
@@ -812,7 +812,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                             <div className="grid grid-cols-2 gap-2">
                                                 <input
@@ -826,7 +826,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                                 <input
                                                     type="text"
@@ -838,7 +838,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                                 />
                                             </div>
                                             <input
@@ -852,7 +852,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                                className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                             />
                                         </>
                                     )}
@@ -863,7 +863,7 @@ export default function ProfileView({ user, profile }: ProfileProps & { user: Au
                                         onChange={(e) =>
                                             setData("password", e.target.value)
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     />
                                     <div className="flex gap-2 pt-2">
                                         <button

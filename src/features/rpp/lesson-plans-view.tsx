@@ -115,7 +115,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                     {rpps.map((rpp) => (
                         <div
                             key={rpp.id}
-                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-2.5 shadow-sm"
+                            className="rounded-2xl border border-teal-100 bg-surface px-4 py-1.5 shadow-sm"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <span className="text-xs bg-action/10 text-brand px-2.5 py-1 rounded-full font-medium">
@@ -144,7 +144,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                 )}
                             </div>
 
-                            <div className="text-[11px] text-slate-500 space-y-0.5">
+                            <div className="text-xs text-slate-500 space-y-0.5">
                                 <div className="flex justify-between">
                                     <span className="text-slate-400">
                                         Mata Pelajaran
@@ -206,7 +206,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                    className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                     required
                                 />
 
@@ -216,7 +216,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                         onChange={(e) =>
                                             setData("guru_id", e.target.value)
                                         }
-                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
+                                        className="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-base sm:text-sm bg-surface outline-none transition focus:border-action focus:ring-2 focus:ring-teal-100"
                                         required
                                     >
                                         <option value="">Pilih Guru *</option>
@@ -245,7 +245,7 @@ export default function LessonPlansView({ rpps, gurus, isAdmin, isGuru, myGuruId
                                                 <p className="text-sm font-medium text-slate-700 break-all">
                                                     {data.file.name}
                                                 </p>
-                                                <p className="text-[10px] text-slate-400">
+                                                <p className="text-xs text-slate-400">
                                                     Klik untuk ganti file
                                                 </p>
                                             </div>
