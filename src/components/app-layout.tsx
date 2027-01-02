@@ -121,7 +121,10 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
     const handleLogout = () => {
         post("/logout");
     };
-    const isActive = (path: string) => currentPath === path;
+    const isActive = (path: string) =>
+        path === "/"
+            ? currentPath === "/"
+            : currentPath === path || currentPath.startsWith(`${path}/`);
     const activeClass = "bg-action/10 text-brand font-semibold";
     const inactiveClass = "text-slate-600 hover:bg-action/5";
 
@@ -149,6 +152,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                     <span className="text-xs font-semibold text-white/90 mt-0.5 tracking-wide">
                         MAK NU 01 Kota Semarang
                     </span>
+                    <ThemeToggle className={mobileHeaderButton + " right-4"} />
                 </div>
             </header>
 
@@ -191,6 +195,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                         href={m.path}
                                         prefetch={false}
                                         onClick={() => setSidebarOpen(false)}
+                                        aria-current={isActive(m.path) ? "page" : undefined}
                                         className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm ${isActive(m.path) ? activeClass : inactiveClass}`}
                                     >
                                         <m.icon className="w-4 h-4 shrink-0" />
@@ -258,6 +263,7 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                     key={m.path}
                                     href={m.path}
                                     prefetch={false}
+                                    aria-current={isActive(m.path) ? "page" : undefined}
                                     className={`flex items-center gap-3 px-3 py-1 rounded-xl text-sm cursor-pointer transition-colors ${sidebarCollapsed ? "justify-center" : ""} ${isActive(m.path) ? activeClass : inactiveClass}`}
                                     title={sidebarCollapsed ? m.label : ""}
                                 >
@@ -289,13 +295,16 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
 
             {/* Main Content */}
             <main
-                className={`pb-24 md:pb-6 transition-all duration-300 ${sidebarCollapsed ? "md:ml-20" : "md:ml-60"}`}
+                className={`pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-6 transition-all duration-300 ${sidebarCollapsed ? "md:ml-20" : "md:ml-60"}`}
             >
                 <div className="p-4 md:p-6">{children}</div>
             </main>
 
             {/* Bottom Nav Mobile */}
-            <nav className="fixed bottom-3 left-4 right-4 bg-surface/90 backdrop-blur-xl rounded-full shadow-2xl border border-slate-200 z-30 md:hidden">
+            <nav
+                aria-label="Navigasi bawah"
+                className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-4 right-4 bg-surface/90 backdrop-blur-xl rounded-full shadow-2xl border border-teal-100 z-30 md:hidden"
+            >
                 <div className="flex items-end justify-around px-2 py-1.5 relative">
                     {bottomNav.map((b) =>
                         b.isCenter ? (
@@ -303,12 +312,13 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                 key={b.path}
                                 href={b.path}
                                 prefetch={false}
-                                className="flex flex-col items-center -mt-7 relative z-10"
+                                aria-current={isActive(b.path) ? "page" : undefined}
+                                className="flex flex-col items-center -mt-6 relative z-10"
                             >
                                 <div
-                                    className={`w-16 h-16 rounded-full flex items-center justify-center shadow-2xl border-4 border-surface bg-gradient-to-r from-action to-action-end transition-all ${isActive(b.path) ? "scale-110" : ""}`}
+                                    className={`size-14 rounded-full flex items-center justify-center shadow-xl border-4 border-surface bg-gradient-to-r from-action to-action-end transition-transform ${isActive(b.path) ? "scale-105" : ""}`}
                                 >
-                                    <b.icon className="w-6 h-6 text-white" />
+                                    <b.icon className="size-6 text-white" aria-hidden="true" />
                                 </div>
                                 <span
                                     className={`text-[10px] font-bold mt-0.5 ${isActive(b.path) ? "text-brand" : "text-slate-400"}`}
@@ -321,12 +331,13 @@ export default function AppLayout({ user, children }: { user: AuthUser; children
                                 key={b.path}
                                 href={b.path}
                                 prefetch={false}
-                                className={`flex flex-col items-center py-1.5 px-1 min-w-[52px] transition-all ${isActive(b.path) ? "text-brand scale-110" : "text-slate-400 hover:text-brand"}`}
+                                aria-current={isActive(b.path) ? "page" : undefined}
+                                className={`flex flex-col items-center py-1 px-1 min-w-[52px] transition-colors ${isActive(b.path) ? "text-brand" : "text-slate-400 hover:text-brand"}`}
                             >
                                 <div
-                                    className={`p-1.5 rounded-full transition-all ${isActive(b.path) ? "bg-action/10" : ""}`}
+                                    className={`p-1.5 rounded-full transition-colors ${isActive(b.path) ? "bg-action/10" : ""}`}
                                 >
-                                    <b.icon className="w-5 h-5" />
+                                    <b.icon className="size-5" aria-hidden="true" />
                                 </div>
                                 <span className="text-[10px] font-bold mt-0.5">
                                     {b.label}
